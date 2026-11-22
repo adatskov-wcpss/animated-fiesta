@@ -1052,6 +1052,14 @@ SCREEN_GUARD = r"""/* Selkies Forge screen guard: see forge/layer.py. */
       ls0.setItem(p0 + "forge_h264", "1");
     }
   } catch (e) { /* storage blocked: Selkies' own default (H.264) applies */ }
+  /* Trackpad mode is for touch-only screens: the stream's cursor is hidden and touches move it like a
+     touchpad. On a device with a mouse or touchpad (a touchscreen Chromebook shows the button too) it leaves
+     the pointer invisible and "dead", and Selkies saves it for good. Switch it off there on every load. */
+  try {
+    var fine = window.matchMedia && window.matchMedia("(any-pointer: fine)").matches;
+    var pt = (location.origin + location.pathname).replace(/[^a-zA-Z0-9._-]/g, "_") + "_trackpadMode";
+    if (fine && window.localStorage.getItem(pt) === "true") window.localStorage.removeItem(pt);
+  } catch (e) { /* no storage or matchMedia: nothing saved to undo */ }
   try {
     var ls = window.localStorage;
     var p = (location.origin + location.pathname).replace(/[^a-zA-Z0-9._-]/g, "_") + "_";

@@ -36,7 +36,7 @@
 
 set -uo pipefail
 
-FORGE_VERSION="2.1.1"
+FORGE_VERSION="2.1.2"
 FORGE_HOME="${FORGE_HOME:-$HOME/.selkies-forge}"
 FORGE_APP="$FORGE_HOME/app"
 FORGE_STATE="$FORGE_HOME/state"
@@ -543,11 +543,11 @@ FORGE_SHA_FORGE_IMAGES_PY="dc8a0d7f70e43494b1d0e99101c233b92691da41e2c0316321402
 FORGE_SHA_FORGE_INFO_PY="2c7e4c6fb531f111288902458f75491629b546de65301c9613dda0fd5eb3564f"
 FORGE_SHA_FORGE_JOBS_PY="a78f564dadd53f11560bea39907245a2332f9c35402bc1ebe92dd364a1214c86"
 FORGE_SHA_FORGE_LAUNCH_PY="c6eabb9c8db7236c12c2ff05fff228430441c92d7bc23d617af83b0031e53c5a"
-FORGE_SHA_FORGE_LAYER_PY="e908d02861758694b52422ed9284daf73679d4835d021b9447c36e6e6426b44e"
+FORGE_SHA_FORGE_LAYER_PY="d7af553611da0ecee870bac4a88f127ffa5a6f2b3428e835e003886e59039c9a"
 FORGE_SHA_FORGE_LEDGER_PY="56dc82d992d89020ddc2e8a2e0df43b8fc9db160c058f6d180188e745ae45fa6"
 FORGE_SHA_FORGE_LIFECYCLE_PY="257410eac768de822d110444308027e680da782bc57752b4e3b1bc6d71ec6694"
 FORGE_SHA_FORGE_NETWORK_PY="6a6ec4483eef8b52ddb634f0f22530f178551704a5b3fe06b85c970be3491a8f"
-FORGE_SHA_FORGE_PATHS_PY="bc2eb85ebda2ca6bea9b5e4eafcd31ba5003187fdecaa71ba17d9ffc12e57392"
+FORGE_SHA_FORGE_PATHS_PY="9e91cad46d7318ea8ee74419d59ca180746e1b21a5a99cd965e86bc90bdf052f"
 FORGE_SHA_FORGE_PORTS_PY="b6643ed366d355e7ec4825102296af97de25cfd62bb1532598067703b06a870c"
 FORGE_SHA_FORGE_RECIPES_PY="a39d52d1a2ab541784102aa9ad1c505c3dfce2842b9dd94d999710ca1ce4e40a"
 FORGE_SHA_FORGE_REGISTRY_PY="020b02308e6e0a2b43962a46853fd736c0705b687eb4cb6c4487f9a2119e4c35"
@@ -573,8 +573,8 @@ FORGE_SHA_WEB_LOGOS_JS="cda14786865a4c35fc30c8a3fe90d1ac945966219c9003fc081414ea
 FORGE_SHA_WEB_TERM_JS="4562ca565db85e10c43c0ca7c7cf33f3726acb2f5b2b1e92f29d6137f7c99e41"
 FORGE_SHA_DATA_INFO_JSON="e49d544627545e1bd1acedddbd5cc3c4932772499efce9da438bb28af9ff9055"
 FORGE_SHA_DATA_SHOTS_JSON="a35b5ab6f311598ba0bf3c350310f60d6cae734af51bf7bc0a2223aee5cfe880"
-FORGE_SHA_SELKIES_CLI="8618a464d561bd04e2e70cbdfb5fa28cfe4c7d1fdc0448392d0a85bb9e23d846"
-FORGE_PAYLOAD_SHA="39d392c3f5788c2f38933e94be3c81ea2bb7d283a9fd30903707b669558012bc"
+FORGE_SHA_SELKIES_CLI="da3299eb913ccf91a85edf041e7c3ea5b3c41be1b2e5f5aa359fa16e847823d2"
+FORGE_PAYLOAD_SHA="ac1e2962bbf75377b0512feab81215301051f247805b3be5e89a6ac6715a0f53"
 FORGE_PAYLOAD_FILES="engine.py forge/__init__.py forge/addons.py forge/backups.py forge/burrow.py forge/catalog.py forge/cli.py forge/doctor.py forge/events.py forge/gpu.py forge/health.py forge/host.py forge/image_updates.py forge/images.py forge/info.py forge/jobs.py forge/launch.py forge/layer.py forge/ledger.py forge/lifecycle.py forge/network.py forge/paths.py forge/ports.py forge/recipes.py forge/registry.py forge/runner.py forge/scheduler.py forge/server.py forge/smart.py forge/space.py forge/stats.py forge/store.py forge/terminal.py forge/tunnels.py forge/updates.py forge/util.py forge/watchdog.py forge/webui.py web/addons.js web/app.css web/app.js web/brands.js web/index.html web/logos.js web/term.js data/info.json data/shots.json selkies-cli"
 
 # Writes the engine and UI into $FORGE_APP, but only when they changed.
@@ -8052,6 +8052,14 @@ SCREEN_GUARD = r"""/* Selkies Forge screen guard: see forge/layer.py. */
       ls0.setItem(p0 + "forge_h264", "1");
     }
   } catch (e) { /* storage blocked: Selkies' own default (H.264) applies */ }
+  /* Trackpad mode is for touch-only screens: the stream's cursor is hidden and touches move it like a
+     touchpad. On a device with a mouse or touchpad (a touchscreen Chromebook shows the button too) it leaves
+     the pointer invisible and "dead", and Selkies saves it for good. Switch it off there on every load. */
+  try {
+    var fine = window.matchMedia && window.matchMedia("(any-pointer: fine)").matches;
+    var pt = (location.origin + location.pathname).replace(/[^a-zA-Z0-9._-]/g, "_") + "_trackpadMode";
+    if (fine && window.localStorage.getItem(pt) === "true") window.localStorage.removeItem(pt);
+  } catch (e) { /* no storage or matchMedia: nothing saved to undo */ }
   try {
     var ls = window.localStorage;
     var p = (location.origin + location.pathname).replace(/[^a-zA-Z0-9._-]/g, "_") + "_";
@@ -9044,7 +9052,7 @@ Layout of an install (FORGE_HOME, default ~/.selkies-forge):
 import os
 import re
 
-VERSION = "2.1.1"
+VERSION = "2.1.2"
 
 # app/forge/paths.py -> app/
 APPDIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19870,7 +19878,7 @@ FORGE_AS_CLI=1
 
 set -uo pipefail
 
-FORGE_VERSION="2.1.1"
+FORGE_VERSION="2.1.2"
 FORGE_HOME="${FORGE_HOME:-$HOME/.selkies-forge}"
 FORGE_APP="$FORGE_HOME/app"
 FORGE_STATE="$FORGE_HOME/state"

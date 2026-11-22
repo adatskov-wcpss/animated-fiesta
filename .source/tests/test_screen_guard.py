@@ -14,7 +14,8 @@ global.localStorage = {
   setItem: (k, v) => store.set(k, String(v)),
   removeItem: k => store.delete(k),
 };
-global.window = { localStorage: global.localStorage, devicePixelRatio: %(dpr)s };
+global.window = { localStorage: global.localStorage, devicePixelRatio: %(dpr)s,
+                  matchMedia: q => ({ matches: q === "(any-pointer: fine)" ? %(fine)s : false }) };
 global.screen = { width: %(w)s, height: %(h)s };
 global.location = { origin: "http://127.0.0.1:43441", pathname: "/" };
 %(guard)s
@@ -25,8 +26,8 @@ P = "http___127.0.0.1_43441__"
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")
 class ScreenGuardTest(unittest.TestCase):
-    def run_guard(self, w, h, dpr, store=None):
-        js = HARNESS % {"store": json.dumps(store or {}), "dpr": dpr, "w": w, "h": h,
+    def run_guard(self, w, h, dpr, store=None, fine=True):
+        js = HARNESS % {"store": json.dumps(store or {}), "dpr": dpr, "w": w, "h": h, "fine": "true" if fine else "false",
                         "guard": layer.SCREEN_GUARD}
         out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
         self.assertEqual(out.returncode, 0, out.stderr)
@@ -34,6 +35,13 @@ class ScreenGuardTest(unittest.TestCase):
         # the one-time H.264 reset (2.0.2) marks every browser; it is not a scaling setting
         st.pop(P + "forge_h264", None)
         return st
+
+    def test_trackpad_mode_is_switched_off_where_there_is_a_mouse(self):
+        # a touchscreen Chromebook: the saved trackpad mode hid the pointer for good
+        self.assertNotIn(P + "trackpadMode", self.run_guard(1366, 768, 1, {P + "trackpadMode": "true"}))
+        # a phone or tablet with only touch keeps it
+        s = self.run_guard(1366, 768, 1, {P + "trackpadMode": "true"}, fine=False)
+        self.assertEqual(s[P + "trackpadMode"], "true")
 
     def test_4k_at_200_percent_gets_css_scaling(self):
         s = self.run_guard(1920, 1080, 2)
