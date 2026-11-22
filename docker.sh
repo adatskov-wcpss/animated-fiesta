@@ -36,7 +36,7 @@
 
 set -uo pipefail
 
-FORGE_VERSION="2.1.0"
+FORGE_VERSION="2.1.1"
 FORGE_HOME="${FORGE_HOME:-$HOME/.selkies-forge}"
 FORGE_APP="$FORGE_HOME/app"
 FORGE_STATE="$FORGE_HOME/state"
@@ -532,28 +532,28 @@ FORGE_SHA_FORGE_ADDONS_PY="8838b0d65bb5ecb1052421cefb644071318e441be206ae43d6e78
 FORGE_SHA_FORGE_BACKUPS_PY="a7dbe4d9d15202209a1526774f2e42c493285cd429409ebd98fe3bc7eaa14003"
 FORGE_SHA_FORGE_BURROW_PY="f052dd40b14e1ad6e62cf622826f5195481db41af5397f4ea84cfa7040e4f04c"
 FORGE_SHA_FORGE_CATALOG_PY="bce6dd57a84a38ce62d56271072503f23fd6d54753441153adb265b7cd35decb"
-FORGE_SHA_FORGE_CLI_PY="2ab9253189dcd12c7c14484a52ff9fa495662cc294ef2086f398da472b8b9499"
+FORGE_SHA_FORGE_CLI_PY="d717a021be06e21cd5e923e0b9c66d6a4cda89bdba710887234ffc48000ab0bb"
 FORGE_SHA_FORGE_DOCTOR_PY="332006e52cd215696281fbea03eeca553dcdb59fae06f761d878fcd972cead9c"
 FORGE_SHA_FORGE_EVENTS_PY="3580b5654e071cb6e59f44c90dcfec9f5ea5d53358190e12722bf6017c497712"
 FORGE_SHA_FORGE_GPU_PY="18d779546907e20d334ca27f331d926c33b480b16c560d4ba265b55e0aca4cb3"
 FORGE_SHA_FORGE_HEALTH_PY="ee292cbf761b40ae09b5a7689ff4b5dd6699d5ba6147a7d0dabdbda0ca94788f"
 FORGE_SHA_FORGE_HOST_PY="3cc811b6ed8e8bf76402250d320dd8e0f91315b8ba8f1a1aaeb75184c1382116"
-FORGE_SHA_FORGE_IMAGE_UPDATES_PY="1593e507cbdd0c4e7f6cb6717de094b3bbfde3478a244eaf5e863937195d8218"
+FORGE_SHA_FORGE_IMAGE_UPDATES_PY="80ee85a5819fe73c265e38a2cccf21a593df203de9267fda2657073d877d9157"
 FORGE_SHA_FORGE_IMAGES_PY="dc8a0d7f70e43494b1d0e99101c233b92691da41e2c03163214021a64d4fb1a5"
 FORGE_SHA_FORGE_INFO_PY="2c7e4c6fb531f111288902458f75491629b546de65301c9613dda0fd5eb3564f"
 FORGE_SHA_FORGE_JOBS_PY="a78f564dadd53f11560bea39907245a2332f9c35402bc1ebe92dd364a1214c86"
 FORGE_SHA_FORGE_LAUNCH_PY="c6eabb9c8db7236c12c2ff05fff228430441c92d7bc23d617af83b0031e53c5a"
 FORGE_SHA_FORGE_LAYER_PY="e908d02861758694b52422ed9284daf73679d4835d021b9447c36e6e6426b44e"
 FORGE_SHA_FORGE_LEDGER_PY="56dc82d992d89020ddc2e8a2e0df43b8fc9db160c058f6d180188e745ae45fa6"
-FORGE_SHA_FORGE_LIFECYCLE_PY="5920e24454d94912c4326a847b24f79a906e7f35b521f74c0318a9e9cfb9797d"
+FORGE_SHA_FORGE_LIFECYCLE_PY="257410eac768de822d110444308027e680da782bc57752b4e3b1bc6d71ec6694"
 FORGE_SHA_FORGE_NETWORK_PY="6a6ec4483eef8b52ddb634f0f22530f178551704a5b3fe06b85c970be3491a8f"
-FORGE_SHA_FORGE_PATHS_PY="4632115d67dde0eb245b4841810840b71c13898c2cf0253fd04d9185110a81bb"
+FORGE_SHA_FORGE_PATHS_PY="bc2eb85ebda2ca6bea9b5e4eafcd31ba5003187fdecaa71ba17d9ffc12e57392"
 FORGE_SHA_FORGE_PORTS_PY="b6643ed366d355e7ec4825102296af97de25cfd62bb1532598067703b06a870c"
 FORGE_SHA_FORGE_RECIPES_PY="a39d52d1a2ab541784102aa9ad1c505c3dfce2842b9dd94d999710ca1ce4e40a"
-FORGE_SHA_FORGE_REGISTRY_PY="b24e332c6b0a3c71037cd2abb8f5efe1084a13c8f07d363819a2f1106636d88b"
-FORGE_SHA_FORGE_RUNNER_PY="563270b3c1fe5265a56223f25fb5569940b6a8744eb3623a486a94d38124a4b5"
+FORGE_SHA_FORGE_REGISTRY_PY="020b02308e6e0a2b43962a46853fd736c0705b687eb4cb6c4487f9a2119e4c35"
+FORGE_SHA_FORGE_RUNNER_PY="b216bf31652fc1aac3b3e431e422664fea6c2f7857d0e35106a10d0b677092b3"
 FORGE_SHA_FORGE_SCHEDULER_PY="1eecd9e5cc6cce999fa55eb6330710d68ef43b0f6ba711bd9050d93c32025a37"
-FORGE_SHA_FORGE_SERVER_PY="45a6fb17253be35723e11db0d7d4b1dc421c47bc1e83e87433b96b12b7122d61"
+FORGE_SHA_FORGE_SERVER_PY="a4285ac96ab4b6503c8f2b7ef4579333b19bc896f3e5bf06c839e0d4e14c2ba0"
 FORGE_SHA_FORGE_SMART_PY="938528e24012ad5cc524d07a8bf029c11796f9a04f919a7d6fbf64ef305a6c76"
 FORGE_SHA_FORGE_SPACE_PY="370c18a74bea1396490ff8a8654f947572e500aa15b2463179630339ace9a37a"
 FORGE_SHA_FORGE_STATS_PY="342e01783512fed766e667e13b3a3acf28ec53ac8395bf96e180b93f749e8fcc"
@@ -566,15 +566,15 @@ FORGE_SHA_FORGE_WATCHDOG_PY="cf7c3f10ecc3b789071bd10721759ad5cea6d9148e8252dc142
 FORGE_SHA_FORGE_WEBUI_PY="cb7b69d0d755b37fdea803bc48adf385ea2144408f2d9fb69e4e70f09db606eb"
 FORGE_SHA_WEB_ADDONS_JS="3669602e5a9d8d2c23cd67826dd40b63cb3972ae7a23cbbe8fdb4da85a3fb74a"
 FORGE_SHA_WEB_APP_CSS="935fc12ac4b82b911a597a05c5577cbd69a4f9b832e825534a9300cbbbd96ac4"
-FORGE_SHA_WEB_APP_JS="180c5696f6da0928b563350b572b8fb7f6c7286a8e8b5f9036fb66e9b324e42f"
+FORGE_SHA_WEB_APP_JS="034a39a380e2723b707d00ed24d00ff69c422da0bc697f120abcd85922b682b6"
 FORGE_SHA_WEB_BRANDS_JS="41940af3caeb272b1ba91030ffece7783bdd9ed7eb83f193d1d39f10d5ecca5f"
 FORGE_SHA_WEB_INDEX_HTML="d568417dd5db937381ecdbd249c922f32158695e8828b7480f473a3353adf569"
 FORGE_SHA_WEB_LOGOS_JS="cda14786865a4c35fc30c8a3fe90d1ac945966219c9003fc081414ea12a07fb7"
 FORGE_SHA_WEB_TERM_JS="4562ca565db85e10c43c0ca7c7cf33f3726acb2f5b2b1e92f29d6137f7c99e41"
 FORGE_SHA_DATA_INFO_JSON="e49d544627545e1bd1acedddbd5cc3c4932772499efce9da438bb28af9ff9055"
 FORGE_SHA_DATA_SHOTS_JSON="a35b5ab6f311598ba0bf3c350310f60d6cae734af51bf7bc0a2223aee5cfe880"
-FORGE_SHA_SELKIES_CLI="cdf04e55dfecec2b2a1c3db565cd584641e4d8e02885f77a1acdca124aaff10c"
-FORGE_PAYLOAD_SHA="cb26b553d7639c06cb5e19be436bbb4b1b3e0838d8259abe0130aeafff0adfb7"
+FORGE_SHA_SELKIES_CLI="8618a464d561bd04e2e70cbdfb5fa28cfe4c7d1fdc0448392d0a85bb9e23d846"
+FORGE_PAYLOAD_SHA="39d392c3f5788c2f38933e94be3c81ea2bb7d283a9fd30903707b669558012bc"
 FORGE_PAYLOAD_FILES="engine.py forge/__init__.py forge/addons.py forge/backups.py forge/burrow.py forge/catalog.py forge/cli.py forge/doctor.py forge/events.py forge/gpu.py forge/health.py forge/host.py forge/image_updates.py forge/images.py forge/info.py forge/jobs.py forge/launch.py forge/layer.py forge/ledger.py forge/lifecycle.py forge/network.py forge/paths.py forge/ports.py forge/recipes.py forge/registry.py forge/runner.py forge/scheduler.py forge/server.py forge/smart.py forge/space.py forge/stats.py forge/store.py forge/terminal.py forge/tunnels.py forge/updates.py forge/util.py forge/watchdog.py forge/webui.py web/addons.js web/app.css web/app.js web/brands.js web/index.html web/logos.js web/term.js data/info.json data/shots.json selkies-cli"
 
 # Writes the engine and UI into $FORGE_APP, but only when they changed.
@@ -3798,6 +3798,9 @@ def main(argv=None):
     p.add_argument("--autostart", choices=["on", "off"])
     p.add_argument("--alpha-av", choices=["on", "off"],
                    help="Alpha: camera and microphone passthrough (recreates the desktop)")
+    p.add_argument("--hold-updates", choices=["on", "off"],
+                   help="keep it on the Selkies it has (the image auto-update passes it by)")
+    p.add_argument("--base", help="put it on this image (an older Selkies, tag or id) and hold it there")
 
     p = sub.add_parser("image-updates", help="keep desktops on the newest Selkies image (forge layer re-applied)")
     p.add_argument("--check", action="store_true", help="pull newer images now and move what may move")
@@ -4011,7 +4014,9 @@ def main(argv=None):
         try:
             auto = None if a.autostart is None else (a.autostart == "on")
             av = None if a.alpha_av is None else (a.alpha_av == "on")
-            print(json.dumps(reconfigure(a.name, a.memory, a.cpus, a.shm, a.disk, auto, alpha_av=av)))
+            hold = None if a.hold_updates is None else (a.hold_updates == "on")
+            print(json.dumps(reconfigure(a.name, a.memory, a.cpus, a.shm, a.disk, auto, alpha_av=av,
+                                         hold_updates=hold, base=a.base)))
             return 0
         except Exception as ex:
             print(json.dumps({"error": str(ex)}))
@@ -5436,7 +5441,7 @@ def behind(instances=None):
     out = []
     for inst in (docker_instances() if instances is None else instances):
         entry = _updatable(inst)
-        if not entry:
+        if not entry or inst.get("hold_updates"):
             continue
         want = wanted_image(entry)
         if want and inst.get("image") != want:
@@ -8624,18 +8629,20 @@ def instance_action(name, action, opts=None):
 
 def reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
                 autostart=None, display=None, resolution=None, repair=False, alpha_av=None,
-                refresh=False):
+                refresh=False, hold_updates=None, base=None):
     """Change limits, screen mode or alpha features, repair, or refresh; see _reconfigure."""
     detail = "repair" if repair else "refresh" if refresh else ", ".join(
         "%s=%s" % (k, v) for k, v in (("memory_mb", memory_mb), ("cpus", cpus), ("shm_mb", shm_mb),
                                       ("disk_mb", disk_mb), ("autostart", autostart),
                                       ("display", display), ("resolution", resolution),
-                                      ("alpha_av", alpha_av))
+                                      ("alpha_av", alpha_av), ("hold_updates", hold_updates),
+                                      ("base", base))
         if v not in (None, ""))
     kind = "repair" if repair else "refresh" if refresh else "retune"
     return _locked(name, kind, detail,
                    lambda: _reconfigure(name, memory_mb, cpus, shm_mb, disk_mb, autostart,
-                                        display, resolution, repair, alpha_av, refresh))
+                                        display, resolution, repair, alpha_av, refresh,
+                                        hold_updates, base))
 
 
 def _instance_action(name, action, opts=None):
@@ -8685,7 +8692,7 @@ def _instance_action(name, action, opts=None):
 
 def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
                  autostart=None, display=None, resolution=None, repair=False, alpha_av=None,
-                 refresh=False):
+                 refresh=False, hold_updates=None, base=None):
     """Change an instance's limits, its screen mode, or repair it.
 
     Memory, CPU and auto-start apply live. Docker cannot change /dev/shm, the
@@ -8694,6 +8701,10 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     same ports, environment and /config volume: files survive.
 
     alpha_av turns the Alpha Cam & Mic passthrough on or off (a recreate).
+    hold_updates keeps it on the Selkies it has: recreates reuse its image and
+    the image auto-update passes it by. base puts it on that image instead of
+    the newest one (an older Selkies, by tag or id), with the forge layer on
+    top, and holds it there.
     refresh recreates it on the newest image and forge layer, as it was,
     running or not: the desktop image auto-update uses it (image_updates.py).
     """
@@ -8710,9 +8721,12 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     want_display, want_res, screen_changes = _screen_plan(labels, display, resolution)
     cur_av = labels.get("%s.alpha_av" % LABEL) == "on"
     want_av = cur_av if alpha_av is None else bool(alpha_av)
+    cur_hold = labels.get("%s.hold_updates" % LABEL) == "on"
+    want_hold = True if base else (cur_hold if hold_updates is None else bool(hold_updates))
     need_recreate = ((shm_mb and int(shm_mb) != cur_shm) or
                      (disk_mb and cur_disk and int(disk_mb) != cur_disk) or
-                     repair or refresh or screen_changes or want_av != cur_av)
+                     repair or refresh or screen_changes or want_av != cur_av or bool(base) or
+                     want_hold != cur_hold)
 
     if not need_recreate:
         args = ["docker", "update"]
@@ -8767,7 +8781,8 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
             "gpu": gpu_mode_from_container(labels, hostcfg, "%s.gpu" % LABEL),
             "seccomp_unconfined": "seccomp=unconfined" in (hostcfg.get("SecurityOpt") or []),
             "heal": labels.get("%s.heal" % LABEL) != "off",
-            "alpha_av": want_av}
+            "alpha_av": want_av,
+            "hold_updates": want_hold}
     if env.get("CUSTOM_USER") and env.get("PASSWORD"):
         opts["username"], opts["password"] = env["CUSTOM_USER"], env["PASSWORD"]
     if env.get("VNC_PW"):
@@ -8782,7 +8797,15 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     if want_res:
         opts["resolution"] = want_res
     image = (c.get("Config") or {}).get("Image")
-    if repair or entry.get("profile") != "kasm":
+    if base:
+        if entry.get("profile") == "kasm":
+            raise RuntimeError("Kasm desktops have no forge layer to put on another image")
+        if not image_present(base):
+            raise RuntimeError("no image %s on this machine" % base)
+        image = ensure_layer(entry, base)
+    elif want_hold:
+        pass        # held: stays on the image it runs, forge layer included
+    elif repair or entry.get("profile") != "kasm":
         # Always run on the newest forge layer; a repair rebuilds it if needed.
         base = entry["image"] if entry["kind"] == "pull" else build_image_tag(entry)
         if image_present(base):
@@ -9021,7 +9044,7 @@ Layout of an install (FORGE_HOME, default ~/.selkies-forge):
 import os
 import re
 
-VERSION = "2.1.0"
+VERSION = "2.1.1"
 
 # app/forge/paths.py -> app/
 APPDIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -9464,6 +9487,7 @@ def docker_instances():
             "display": labels.get("%s.display" % LABEL) or "",
             "heal": labels.get("%s.heal" % LABEL) != "off",
             "alpha_av": labels.get("%s.alpha_av" % LABEL) == "on",
+            "hold_updates": labels.get("%s.hold_updates" % LABEL) == "on",
             "session": session_health(name) if state.get("Running") else None,
             # minutes unwatched before the watchdog stops it (0: never)
             "idle_stop_min": idle_limit(name, reg),
@@ -9711,6 +9735,8 @@ def docker_run_args(entry, name, ports, plan, opts, image, host):
         args += encoder_env(image)   # H.264 by default (an entry's or launch's own SELKIES_ENCODER still wins)
         av = bool(opts.get("alpha_av"))
         args += ["--label", "%s.alpha_av=%s" % (LABEL, "on" if av else "off")]
+        # held: the desktop image auto-update leaves it on the Selkies it has (image_updates.py)
+        args += ["--label", "%s.hold_updates=%s" % (LABEL, "on" if opts.get("hold_updates") else "off")]
         args += alpha_av_env(av)
     # the entry's own defaults first, so an option can override them
     for kv in list(entry.get("env") or []) + list(opts.get("env") or []):
@@ -10386,7 +10412,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, reconfigure(
                 m.group(1), body.get("memory_mb"), body.get("cpus"), body.get("shm_mb"),
                 body.get("disk_mb"), body.get("autostart"), body.get("display"),
-                body.get("resolution"), alpha_av=body.get("alpha_av")))
+                body.get("resolution"), alpha_av=body.get("alpha_av"),
+                hold_updates=body.get("hold_updates"), base=body.get("base") or None))
         if route == "/api/autostart-ui":
             srv = jload(SERVER_JSON, {}) or {}
             if body.get("enable"):
@@ -16638,6 +16665,7 @@ __FORGE_FILE_WEB_APP_CSS__
         lchip("Auto-start", i.autostart ? "On" : "Off", i.autostart) +
         (i.alpha_av ? lchip("Cam & Mic", "Alpha", true) : "") +
         (imgPending(i.name) ? lchip("Update", "Ready", true) : "") +
+        (i.hold_updates ? lchip("Selkies", "Held") : "") +
         '</div><button class="btn sm" data-tune="' + h(i.name) + '">' + I.tune + "Edit</button>" +
       "</section>" +
       '<section class="mc-actions">' + actions +
@@ -17014,7 +17042,7 @@ __FORGE_FILE_WEB_APP_CSS__
     var L = i.limits || {};
     var cur = {
       mem: L.memory_mb || 1024, cpu: L.cpus || 1, shm: L.shm_mb || 256,
-      disk: i.disk_cap_mb || 10240, auto: !!i.autostart, av: !!i.alpha_av,
+      disk: i.disk_cap_mb || 10240, auto: !!i.autostart, av: !!i.alpha_av, hold: !!i.hold_updates,
       display: (i.display || "").indexOf("fixed") === 0 ? "fixed" : (i.display === "fit" ? "fit" : "auto"),
       res: (i.display || "").indexOf("fixed:") === 0 ? i.display.slice(6) : ""
     };
@@ -17032,6 +17060,8 @@ __FORGE_FILE_WEB_APP_CSS__
       toggle("tAuto", cur.auto, "Start with Docker", "on: comes back after a reboot. off: only when you start it") +
       (i.profile === "kasm" ? "" : toggle("tAv", cur.av, "Alpha: Cam & Mic passthrough",
         "apps see a webcam and a mic; viewers pick in the Selkies side panel (\u201cAlpha - Cam & Mic passthrough\u201d) whether theirs pass through \u00b7 restarts it")) +
+      (i.profile === "kasm" ? "" : toggle("tHold", cur.hold, "Hold this Selkies version",
+        "the automatic desktop image updates pass it by; turn off to let it move to the newest again")) +
       (i.profile === "kasm" ? "" : screenField("t", (catEntry(i.entry_id) || {}).display || "fit",
         cur.display, cur.res || "1920x1080")) +
       '<div class="row" style="margin-top:16px"><span class="sub" id="tNote" style="margin:0;flex:1"></span>' +
@@ -17044,6 +17074,7 @@ __FORGE_FILE_WEB_APP_CSS__
         mem: Number($("#tMem").value), cpu: Number($("#tCpu").value),
         shm: Number($("#tShm").value), disk: Number($("#tDisk").value), auto: $("#tAuto").checked,
         av: $("#tAv") ? $("#tAv").checked : cur.av,
+        hold: $("#tHold") ? $("#tHold").checked : cur.hold,
         display: $("#tDisplay") ? $("#tDisplay").value : cur.display,
         res: $("#tRes") ? $("#tRes").value : cur.res
       };
@@ -17051,7 +17082,7 @@ __FORGE_FILE_WEB_APP_CSS__
     function note() {
       var c = changed();
       var screen = c.display !== cur.display || (c.display === "fixed" && c.res !== cur.res);
-      var restart = c.shm !== cur.shm || c.disk !== cur.disk || screen || c.av !== cur.av;
+      var restart = c.shm !== cur.shm || c.disk !== cur.disk || screen || c.av !== cur.av || c.hold !== cur.hold;
       var any = restart || c.mem !== cur.mem || c.cpu !== cur.cpu || c.auto !== cur.auto;
       $("#tNote").textContent = !any ? "Nothing changed yet." :
         restart ? "This restarts the desktop to apply (about half a minute). Files are kept." :
@@ -17078,13 +17109,15 @@ __FORGE_FILE_WEB_APP_CSS__
       if (c.disk !== cur.disk) body.disk_mb = c.disk;
       if (c.auto !== cur.auto) body.autostart = c.auto;
       if (c.av !== cur.av) body.alpha_av = c.av;
+      if (c.hold !== cur.hold) body.hold_updates = c.hold;
       if (c.display !== cur.display || (c.display === "fixed" && c.res !== cur.res)) {
         body.display = c.display;
         body.resolution = c.res;
       }
       var btn = $("#tApply");
       btn.disabled = true;
-      var rec = body.shm_mb || body.disk_mb || body.display || body.alpha_av !== undefined;
+      var rec = body.shm_mb || body.disk_mb || body.display || body.alpha_av !== undefined ||
+        body.hold_updates !== undefined;
       btn.textContent = rec ? "Recreating\u2026" : "Applying\u2026";
       if (S.drawerName === name && rec) closeDrawer();
       api("/api/instance/" + encodeURIComponent(name) + "/retune", { body: body })
@@ -19837,7 +19870,7 @@ FORGE_AS_CLI=1
 
 set -uo pipefail
 
-FORGE_VERSION="2.1.0"
+FORGE_VERSION="2.1.1"
 FORGE_HOME="${FORGE_HOME:-$HOME/.selkies-forge}"
 FORGE_APP="$FORGE_HOME/app"
 FORGE_STATE="$FORGE_HOME/state"

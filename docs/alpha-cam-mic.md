@@ -34,6 +34,8 @@ The forge keeps every desktop on the **newest Selkies image of its kind**, with 
 
 **Controls.** *This machine → Desktop updates*: the switch, the last check, what is waiting, and **Check now**. A desktop with an update waiting shows **Update: Ready**, and its *⋯* menu has **Update now** (it restarts the desktop). In the terminal: `selkies-cli image-updates [--check] [--auto on|off]`, and `selkies-cli do NAME refresh`.
 
+**Holding a desktop on its version.** If a newer Selkies misbehaves for a desktop, turn on **Hold this Selkies version** in its **Edit** dialog (a **Selkies: Held** badge shows), or `selkies-cli retune NAME --hold-updates on`. The updates pass it by until you turn it off. To go back to an older image still on the machine: `retune NAME --base IMAGE` (a tag or id; the forge layer goes on top, Cam & Mic included, and the desktop is held there).
+
 | Variable | Default | |
 |---|---|---|
 | `FORGE_IMAGE_AUTO_UPDATE` | `1` | `0` turns it off whatever the web UI says |

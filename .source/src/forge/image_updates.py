@@ -76,7 +76,7 @@ def behind(instances=None):
     out = []
     for inst in (docker_instances() if instances is None else instances):
         entry = _updatable(inst)
-        if not entry:
+        if not entry or inst.get("hold_updates"):
             continue
         want = wanted_image(entry)
         if want and inst.get("image") != want:

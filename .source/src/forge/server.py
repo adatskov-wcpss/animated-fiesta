@@ -507,7 +507,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, reconfigure(
                 m.group(1), body.get("memory_mb"), body.get("cpus"), body.get("shm_mb"),
                 body.get("disk_mb"), body.get("autostart"), body.get("display"),
-                body.get("resolution"), alpha_av=body.get("alpha_av")))
+                body.get("resolution"), alpha_av=body.get("alpha_av"),
+                hold_updates=body.get("hold_updates"), base=body.get("base") or None))
         if route == "/api/autostart-ui":
             srv = jload(SERVER_JSON, {}) or {}
             if body.get("enable"):

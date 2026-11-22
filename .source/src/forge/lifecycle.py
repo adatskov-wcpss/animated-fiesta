@@ -71,18 +71,20 @@ def instance_action(name, action, opts=None):
 
 def reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
                 autostart=None, display=None, resolution=None, repair=False, alpha_av=None,
-                refresh=False):
+                refresh=False, hold_updates=None, base=None):
     """Change limits, screen mode or alpha features, repair, or refresh; see _reconfigure."""
     detail = "repair" if repair else "refresh" if refresh else ", ".join(
         "%s=%s" % (k, v) for k, v in (("memory_mb", memory_mb), ("cpus", cpus), ("shm_mb", shm_mb),
                                       ("disk_mb", disk_mb), ("autostart", autostart),
                                       ("display", display), ("resolution", resolution),
-                                      ("alpha_av", alpha_av))
+                                      ("alpha_av", alpha_av), ("hold_updates", hold_updates),
+                                      ("base", base))
         if v not in (None, ""))
     kind = "repair" if repair else "refresh" if refresh else "retune"
     return _locked(name, kind, detail,
                    lambda: _reconfigure(name, memory_mb, cpus, shm_mb, disk_mb, autostart,
-                                        display, resolution, repair, alpha_av, refresh))
+                                        display, resolution, repair, alpha_av, refresh,
+                                        hold_updates, base))
 
 
 def _instance_action(name, action, opts=None):
@@ -132,7 +134,7 @@ def _instance_action(name, action, opts=None):
 
 def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
                  autostart=None, display=None, resolution=None, repair=False, alpha_av=None,
-                 refresh=False):
+                 refresh=False, hold_updates=None, base=None):
     """Change an instance's limits, its screen mode, or repair it.
 
     Memory, CPU and auto-start apply live. Docker cannot change /dev/shm, the
@@ -141,6 +143,10 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     same ports, environment and /config volume: files survive.
 
     alpha_av turns the Alpha Cam & Mic passthrough on or off (a recreate).
+    hold_updates keeps it on the Selkies it has: recreates reuse its image and
+    the image auto-update passes it by. base puts it on that image instead of
+    the newest one (an older Selkies, by tag or id), with the forge layer on
+    top, and holds it there.
     refresh recreates it on the newest image and forge layer, as it was,
     running or not: the desktop image auto-update uses it (image_updates.py).
     """
@@ -157,9 +163,12 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     want_display, want_res, screen_changes = _screen_plan(labels, display, resolution)
     cur_av = labels.get("%s.alpha_av" % LABEL) == "on"
     want_av = cur_av if alpha_av is None else bool(alpha_av)
+    cur_hold = labels.get("%s.hold_updates" % LABEL) == "on"
+    want_hold = True if base else (cur_hold if hold_updates is None else bool(hold_updates))
     need_recreate = ((shm_mb and int(shm_mb) != cur_shm) or
                      (disk_mb and cur_disk and int(disk_mb) != cur_disk) or
-                     repair or refresh or screen_changes or want_av != cur_av)
+                     repair or refresh or screen_changes or want_av != cur_av or bool(base) or
+                     want_hold != cur_hold)
 
     if not need_recreate:
         args = ["docker", "update"]
@@ -214,7 +223,8 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
             "gpu": gpu_mode_from_container(labels, hostcfg, "%s.gpu" % LABEL),
             "seccomp_unconfined": "seccomp=unconfined" in (hostcfg.get("SecurityOpt") or []),
             "heal": labels.get("%s.heal" % LABEL) != "off",
-            "alpha_av": want_av}
+            "alpha_av": want_av,
+            "hold_updates": want_hold}
     if env.get("CUSTOM_USER") and env.get("PASSWORD"):
         opts["username"], opts["password"] = env["CUSTOM_USER"], env["PASSWORD"]
     if env.get("VNC_PW"):
@@ -229,7 +239,15 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     if want_res:
         opts["resolution"] = want_res
     image = (c.get("Config") or {}).get("Image")
-    if repair or entry.get("profile") != "kasm":
+    if base:
+        if entry.get("profile") == "kasm":
+            raise RuntimeError("Kasm desktops have no forge layer to put on another image")
+        if not image_present(base):
+            raise RuntimeError("no image %s on this machine" % base)
+        image = ensure_layer(entry, base)
+    elif want_hold:
+        pass        # held: stays on the image it runs, forge layer included
+    elif repair or entry.get("profile") != "kasm":
         # Always run on the newest forge layer; a repair rebuilds it if needed.
         base = entry["image"] if entry["kind"] == "pull" else build_image_tag(entry)
         if image_present(base):

@@ -1204,6 +1204,7 @@
         lchip("Auto-start", i.autostart ? "On" : "Off", i.autostart) +
         (i.alpha_av ? lchip("Cam & Mic", "Alpha", true) : "") +
         (imgPending(i.name) ? lchip("Update", "Ready", true) : "") +
+        (i.hold_updates ? lchip("Selkies", "Held") : "") +
         '</div><button class="btn sm" data-tune="' + h(i.name) + '">' + I.tune + "Edit</button>" +
       "</section>" +
       '<section class="mc-actions">' + actions +
@@ -1580,7 +1581,7 @@
     var L = i.limits || {};
     var cur = {
       mem: L.memory_mb || 1024, cpu: L.cpus || 1, shm: L.shm_mb || 256,
-      disk: i.disk_cap_mb || 10240, auto: !!i.autostart, av: !!i.alpha_av,
+      disk: i.disk_cap_mb || 10240, auto: !!i.autostart, av: !!i.alpha_av, hold: !!i.hold_updates,
       display: (i.display || "").indexOf("fixed") === 0 ? "fixed" : (i.display === "fit" ? "fit" : "auto"),
       res: (i.display || "").indexOf("fixed:") === 0 ? i.display.slice(6) : ""
     };
@@ -1598,6 +1599,8 @@
       toggle("tAuto", cur.auto, "Start with Docker", "on: comes back after a reboot. off: only when you start it") +
       (i.profile === "kasm" ? "" : toggle("tAv", cur.av, "Alpha: Cam & Mic passthrough",
         "apps see a webcam and a mic; viewers pick in the Selkies side panel (\u201cAlpha - Cam & Mic passthrough\u201d) whether theirs pass through \u00b7 restarts it")) +
+      (i.profile === "kasm" ? "" : toggle("tHold", cur.hold, "Hold this Selkies version",
+        "the automatic desktop image updates pass it by; turn off to let it move to the newest again")) +
       (i.profile === "kasm" ? "" : screenField("t", (catEntry(i.entry_id) || {}).display || "fit",
         cur.display, cur.res || "1920x1080")) +
       '<div class="row" style="margin-top:16px"><span class="sub" id="tNote" style="margin:0;flex:1"></span>' +
@@ -1610,6 +1613,7 @@
         mem: Number($("#tMem").value), cpu: Number($("#tCpu").value),
         shm: Number($("#tShm").value), disk: Number($("#tDisk").value), auto: $("#tAuto").checked,
         av: $("#tAv") ? $("#tAv").checked : cur.av,
+        hold: $("#tHold") ? $("#tHold").checked : cur.hold,
         display: $("#tDisplay") ? $("#tDisplay").value : cur.display,
         res: $("#tRes") ? $("#tRes").value : cur.res
       };
@@ -1617,7 +1621,7 @@
     function note() {
       var c = changed();
       var screen = c.display !== cur.display || (c.display === "fixed" && c.res !== cur.res);
-      var restart = c.shm !== cur.shm || c.disk !== cur.disk || screen || c.av !== cur.av;
+      var restart = c.shm !== cur.shm || c.disk !== cur.disk || screen || c.av !== cur.av || c.hold !== cur.hold;
       var any = restart || c.mem !== cur.mem || c.cpu !== cur.cpu || c.auto !== cur.auto;
       $("#tNote").textContent = !any ? "Nothing changed yet." :
         restart ? "This restarts the desktop to apply (about half a minute). Files are kept." :
@@ -1644,13 +1648,15 @@
       if (c.disk !== cur.disk) body.disk_mb = c.disk;
       if (c.auto !== cur.auto) body.autostart = c.auto;
       if (c.av !== cur.av) body.alpha_av = c.av;
+      if (c.hold !== cur.hold) body.hold_updates = c.hold;
       if (c.display !== cur.display || (c.display === "fixed" && c.res !== cur.res)) {
         body.display = c.display;
         body.resolution = c.res;
       }
       var btn = $("#tApply");
       btn.disabled = true;
-      var rec = body.shm_mb || body.disk_mb || body.display || body.alpha_av !== undefined;
+      var rec = body.shm_mb || body.disk_mb || body.display || body.alpha_av !== undefined ||
+        body.hold_updates !== undefined;
       btn.textContent = rec ? "Recreating\u2026" : "Applying\u2026";
       if (S.drawerName === name && rec) closeDrawer();
       api("/api/instance/" + encodeURIComponent(name) + "/retune", { body: body })

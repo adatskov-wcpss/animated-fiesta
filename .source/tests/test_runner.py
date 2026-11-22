@@ -98,6 +98,9 @@ class RunArgsTest(unittest.TestCase):
         self.assertEqual(env["SELKIES_MICROPHONE_ENABLED"], "true")
         self.assertEqual(env["SELKIES_WEBCAM_ON_START"], "demand")
         self.assertEqual(env["SELKIES_MICROPHONE_ON_START"], "demand")
+        self.assertEqual(labels_of(a)["io.selkiesforge.hold_updates"], "off")
+        a, _ = self.args("noble-xfce", {"hold_updates": True})
+        self.assertEqual(labels_of(a)["io.selkiesforge.hold_updates"], "on")
 
     def test_kasm_profile(self):
         kasm = next(x for x in catalog.CATALOG if x["profile"] == "kasm")

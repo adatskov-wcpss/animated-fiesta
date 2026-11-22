@@ -211,6 +211,8 @@ def docker_run_args(entry, name, ports, plan, opts, image, host):
         args += encoder_env(image)   # H.264 by default (an entry's or launch's own SELKIES_ENCODER still wins)
         av = bool(opts.get("alpha_av"))
         args += ["--label", "%s.alpha_av=%s" % (LABEL, "on" if av else "off")]
+        # held: the desktop image auto-update leaves it on the Selkies it has (image_updates.py)
+        args += ["--label", "%s.hold_updates=%s" % (LABEL, "on" if opts.get("hold_updates") else "off")]
         args += alpha_av_env(av)
     # the entry's own defaults first, so an option can override them
     for kv in list(entry.get("env") or []) + list(opts.get("env") or []):

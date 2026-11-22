@@ -380,6 +380,9 @@ def main(argv=None):
     p.add_argument("--autostart", choices=["on", "off"])
     p.add_argument("--alpha-av", choices=["on", "off"],
                    help="Alpha: camera and microphone passthrough (recreates the desktop)")
+    p.add_argument("--hold-updates", choices=["on", "off"],
+                   help="keep it on the Selkies it has (the image auto-update passes it by)")
+    p.add_argument("--base", help="put it on this image (an older Selkies, tag or id) and hold it there")
 
     p = sub.add_parser("image-updates", help="keep desktops on the newest Selkies image (forge layer re-applied)")
     p.add_argument("--check", action="store_true", help="pull newer images now and move what may move")
@@ -593,7 +596,9 @@ def main(argv=None):
         try:
             auto = None if a.autostart is None else (a.autostart == "on")
             av = None if a.alpha_av is None else (a.alpha_av == "on")
-            print(json.dumps(reconfigure(a.name, a.memory, a.cpus, a.shm, a.disk, auto, alpha_av=av)))
+            hold = None if a.hold_updates is None else (a.hold_updates == "on")
+            print(json.dumps(reconfigure(a.name, a.memory, a.cpus, a.shm, a.disk, auto, alpha_av=av,
+                                         hold_updates=hold, base=a.base)))
             return 0
         except Exception as ex:
             print(json.dumps({"error": str(ex)}))

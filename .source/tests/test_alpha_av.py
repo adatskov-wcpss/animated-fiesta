@@ -100,6 +100,12 @@ class ImageUpdatesTest(unittest.TestCase):
         self.assertEqual(moved, ["b", "d"])
         self.assertEqual(r["waiting"], ["c"])
 
+    def test_held_desktops_are_passed_by(self):
+        held = dict(self.inst("h", "x:old", False), hold_updates=True)
+        with mock.patch.object(image_updates, "wanted_image", return_value="x:new"):
+            self.assertEqual(image_updates.behind([held]), [])
+            self.assertEqual(len(image_updates.behind([self.inst("u", "x:old", False)])), 1)
+
     def test_built_and_kasm_desktops_are_left_alone(self):
         with mock.patch.object(image_updates, "wanted_image", return_value="x:new"):
             self.assertEqual(image_updates.behind([self.inst("k", "x:old", False, eid="nope")]), [])
