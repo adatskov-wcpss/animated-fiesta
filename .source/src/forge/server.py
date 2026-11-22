@@ -38,6 +38,7 @@ from .paths import (
     STOP_REQUEST_JSON,
     VERSION,
 )
+from . import image_updates
 from .recipes import gen_dockerfile, gen_startwm
 from .registry import docker_instances
 from .smart import TASTE_BLURB, plan_resources, recommend
@@ -266,6 +267,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"last_stop": last_stop_report(), "boot": boot_report()})
         if route == "/api/update":
             return self._send(200, update_report())
+        if route == "/api/image-updates":
+            return self._send(200, image_updates.report())
         if route == "/api/doctor":
             return self._send(200, cli_doctor())
         if route == "/api/instances":
@@ -455,6 +458,13 @@ class Handler(BaseHTTPRequestHandler):
             act = str(body.get("action") or "")
             job = job_put(Job("addon", aid, "%s: %s" % (name, act)))
             return self._send(200, {"job": _run_job(job, addons.action, aid, act, job=job)})
+        if route == "/api/image-updates":
+            if body.get("auto") is not None:
+                return self._send(200, image_updates.set_enabled(bool(body.get("auto"))))
+            return self._send(200, image_updates.report())
+        if route == "/api/image-updates/check":
+            job = job_put(Job("image-update", None, "Desktop image update"))
+            return self._send(200, {"job": _run_job(job, image_updates.check_now, job)})
         if route == "/api/update/check":
             check_update(install=True)
             return self._send(200, update_report())
@@ -497,7 +507,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, reconfigure(
                 m.group(1), body.get("memory_mb"), body.get("cpus"), body.get("shm_mb"),
                 body.get("disk_mb"), body.get("autostart"), body.get("display"),
-                body.get("resolution")))
+                body.get("resolution"), alpha_av=body.get("alpha_av")))
         if route == "/api/autostart-ui":
             srv = jload(SERVER_JSON, {}) or {}
             if body.get("enable"):
@@ -663,6 +673,7 @@ def serve(bind="127.0.0.1", port=8787, open_tunnel=False, quiet=False):
         except OSError:
             pass
     threading.Thread(target=_update_loop, daemon=True).start()
+    image_updates.start()
 
     url = "http://%s:%d/" % ("localhost" if loopback else bind, port)
     info = {"pid": os.getpid(), "port": port, "bind": bind, "url": url,

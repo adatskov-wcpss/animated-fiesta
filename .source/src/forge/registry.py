@@ -90,6 +90,7 @@ def docker_instances():
             "disk_cap_mb": _int_or_none(labels.get("%s.disk" % LABEL)),
             "display": labels.get("%s.display" % LABEL) or "",
             "heal": labels.get("%s.heal" % LABEL) != "off",
+            "alpha_av": labels.get("%s.alpha_av" % LABEL) == "on",
             "session": session_health(name) if state.get("Running") else None,
             # minutes unwatched before the watchdog stops it (0: never)
             "idle_stop_min": idle_limit(name, reg),

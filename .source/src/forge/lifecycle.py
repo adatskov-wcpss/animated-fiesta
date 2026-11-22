@@ -20,7 +20,8 @@ from .paths import CPREFIX, KASM_HTTPS, LABEL, SELKIES_HTTP, SELKIES_HTTPS
 from .recipes import build_image_tag
 from .registry import docker_instances
 from .gpu import ENV_KEYS as GPU_ENV_KEYS, mode_from_container as gpu_mode_from_container
-from .runner import FIXED_SCREEN_KEYS, OLD_SCREEN_KEYS, display_for, docker_run_args, parse_display_label
+from .runner import (ALPHA_AV_KEYS, FIXED_SCREEN_KEYS, OLD_SCREEN_KEYS, display_for, docker_run_args,
+                     parse_display_label)
 from .store import reg_delete, reg_load, reg_update
 from .tunnels import tunnel_start, tunnel_stop
 from .util import FileLock, _int_or_none, run, slug
@@ -69,16 +70,19 @@ def instance_action(name, action, opts=None):
 
 
 def reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
-                autostart=None, display=None, resolution=None, repair=False):
-    """Change limits or screen mode, or repair; see _reconfigure."""
-    detail = "repair" if repair else ", ".join(
+                autostart=None, display=None, resolution=None, repair=False, alpha_av=None,
+                refresh=False):
+    """Change limits, screen mode or alpha features, repair, or refresh; see _reconfigure."""
+    detail = "repair" if repair else "refresh" if refresh else ", ".join(
         "%s=%s" % (k, v) for k, v in (("memory_mb", memory_mb), ("cpus", cpus), ("shm_mb", shm_mb),
                                       ("disk_mb", disk_mb), ("autostart", autostart),
-                                      ("display", display), ("resolution", resolution))
+                                      ("display", display), ("resolution", resolution),
+                                      ("alpha_av", alpha_av))
         if v not in (None, ""))
-    return _locked(name, "repair" if repair else "retune", detail,
+    kind = "repair" if repair else "refresh" if refresh else "retune"
+    return _locked(name, kind, detail,
                    lambda: _reconfigure(name, memory_mb, cpus, shm_mb, disk_mb, autostart,
-                                        display, resolution, repair))
+                                        display, resolution, repair, alpha_av, refresh))
 
 
 def _instance_action(name, action, opts=None):
@@ -117,6 +121,8 @@ def _instance_action(name, action, opts=None):
         return {"ok": True}
     elif action == "repair":
         return _reconfigure(name, repair=True)
+    elif action == "refresh":
+        return _reconfigure(name, refresh=True)
     else:
         raise RuntimeError("unknown action %s" % action)
     if rc != 0:
@@ -125,13 +131,18 @@ def _instance_action(name, action, opts=None):
 
 
 def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
-                 autostart=None, display=None, resolution=None, repair=False):
+                 autostart=None, display=None, resolution=None, repair=False, alpha_av=None,
+                 refresh=False):
     """Change an instance's limits, its screen mode, or repair it.
 
     Memory, CPU and auto-start apply live. Docker cannot change /dev/shm, the
     storage budget or the environment of a running container, so those (and
     a repair, which moves it onto the newest forge layer) recreate it on the
     same ports, environment and /config volume: files survive.
+
+    alpha_av turns the Alpha Cam & Mic passthrough on or off (a recreate).
+    refresh recreates it on the newest image and forge layer, as it was,
+    running or not: the desktop image auto-update uses it (image_updates.py).
     """
     if not re.match(r"^[A-Za-z0-9_.-]+$", name or ""):
         raise RuntimeError("bad container name")
@@ -144,9 +155,11 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     cur_shm = int((hostcfg.get("ShmSize") or 0) / (1024 * 1024))
     cur_disk = _int_or_none(labels.get("%s.disk" % LABEL))
     want_display, want_res, screen_changes = _screen_plan(labels, display, resolution)
+    cur_av = labels.get("%s.alpha_av" % LABEL) == "on"
+    want_av = cur_av if alpha_av is None else bool(alpha_av)
     need_recreate = ((shm_mb and int(shm_mb) != cur_shm) or
                      (disk_mb and cur_disk and int(disk_mb) != cur_disk) or
-                     repair or screen_changes)
+                     repair or refresh or screen_changes or want_av != cur_av)
 
     if not need_recreate:
         args = ["docker", "update"]
@@ -200,7 +213,8 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     opts = {"autostart": (restart != "no") if autostart is None else bool(autostart),
             "gpu": gpu_mode_from_container(labels, hostcfg, "%s.gpu" % LABEL),
             "seccomp_unconfined": "seccomp=unconfined" in (hostcfg.get("SecurityOpt") or []),
-            "heal": labels.get("%s.heal" % LABEL) != "off"}
+            "heal": labels.get("%s.heal" % LABEL) != "off",
+            "alpha_av": want_av}
     if env.get("CUSTOM_USER") and env.get("PASSWORD"):
         opts["username"], opts["password"] = env["CUSTOM_USER"], env["PASSWORD"]
     if env.get("VNC_PW"):
@@ -208,7 +222,7 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     if env.get("LC_ALL"):
         opts["locale"] = env["LC_ALL"]
     ours = ("PUID", "PGID", "TZ", "TITLE", "CUSTOM_USER", "PASSWORD", "VNC_PW", "LC_ALL",
-            "MAX_RES") + FIXED_SCREEN_KEYS + OLD_SCREEN_KEYS + GPU_ENV_KEYS
+            "MAX_RES") + FIXED_SCREEN_KEYS + OLD_SCREEN_KEYS + GPU_ENV_KEYS + ALPHA_AV_KEYS
     opts["env"] = ["%s=%s" % (k, v) for k, v in env.items()
                    if k not in ours and "%s=%s" % (k, v) not in image_env]
     opts["display"] = want_display if want_display in ("fit", "fixed") else "auto"
@@ -220,6 +234,8 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
         base = entry["image"] if entry["kind"] == "pull" else build_image_tag(entry)
         if image_present(base):
             image = ensure_layer(entry, base)
+        elif refresh:
+            raise RuntimeError("the desktop image %s is gone from this machine" % base)
         elif repair:
             raise RuntimeError("the desktop image %s is gone from this machine; "
                                "forge this desktop again instead" % base)

@@ -116,6 +116,23 @@ def encoder_env(image):
     return list(_ENCODERS[image])
 
 
+# Alpha: Cam & Mic passthrough (layer.AV_PASSTHROUGH). Selkies' own camera and
+# microphone uplinks, in "demand" mode: the virtual webcam and SelkiesVirtualMic
+# exist from the start, and a viewer's real devices are only asked for while an
+# app inside uses them (or always, if the viewer picks that in the panel).
+ALPHA_AV_ENV = ("FORGE_ALPHA_AV=1",
+                "SELKIES_MICROPHONE_ENABLED=true", "SELKIES_WEBCAM_ENABLED=true",
+                "SELKIES_MICROPHONE_ON_START=demand", "SELKIES_WEBCAM_ON_START=demand")
+ALPHA_AV_KEYS = tuple(kv.split("=", 1)[0] for kv in ALPHA_AV_ENV)
+
+
+def alpha_av_env(on):
+    out = []
+    for kv in (ALPHA_AV_ENV if on else ()):
+        out += ["-e", kv]
+    return out
+
+
 def docker_run_args(entry, name, ports, plan, opts, image, host):
     prof = entry.get("profile", "selkies")
     args = ["docker", "run", "-d", "--name", name,
@@ -192,6 +209,9 @@ def docker_run_args(entry, name, ports, plan, opts, image, host):
         if opts.get("locale"):
             args += ["-e", "LC_ALL=%s" % opts["locale"]]
         args += encoder_env(image)   # H.264 by default (an entry's or launch's own SELKIES_ENCODER still wins)
+        av = bool(opts.get("alpha_av"))
+        args += ["--label", "%s.alpha_av=%s" % (LABEL, "on" if av else "off")]
+        args += alpha_av_env(av)
     # the entry's own defaults first, so an option can override them
     for kv in list(entry.get("env") or []) + list(opts.get("env") or []):
         args += ["-e", kv]

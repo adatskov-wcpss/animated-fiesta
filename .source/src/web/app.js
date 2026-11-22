@@ -242,6 +242,7 @@
       refreshJobs();
       setInterval(refreshHost, 15000);
       pollUpdate();
+      pollImgUpd();
       pollLife();
       api("/api/burrow").then(function (b) { S.burrow = b; S.instKey = ""; if (S.view === "manager") renderManager(); }).catch(function () {});
       // deep links: #addons, #addons/<id> (other apps link straight to their card)
@@ -641,6 +642,8 @@
         "an https link anyone can reach; a password is made for you if you didn't set one") +
       toggle("oAuto", false, "Start with Docker",
         "off: it only runs when you start it, not after a reboot") +
+      (kasm ? "" : toggle("oAv", false, "Alpha: Cam & Mic passthrough",
+        "apps in the desktop see a webcam and a mic; viewers choose in the Selkies side panel whether theirs pass through")) +
       '<details class="more"><summary>Advanced</summary>' +
       gpuField("oGpu", "auto") +
       toggle("oSeccomp", false, "Relax seccomp", "only if the desktop refuses to start; Selkies Forge tries this by itself") +
@@ -792,7 +795,8 @@
       tunnel: $("#oTunnel") ? $("#oTunnel").checked : true,
       autostart: $("#oAuto") ? $("#oAuto").checked : false,
       gpu: $("#oGpu") ? $("#oGpu").value : "auto",
-      seccomp_unconfined: $("#oSeccomp") ? $("#oSeccomp").checked : false
+      seccomp_unconfined: $("#oSeccomp") ? $("#oSeccomp").checked : false,
+      alpha_av: $("#oAv") ? $("#oAv").checked : false
     };
     if ($("#oDisplay")) {
       opts.display = $("#oDisplay").value;
@@ -1198,6 +1202,8 @@
         lchip("Shared", lim.shm_mb ? mb(lim.shm_mb) : "64 MB") +
         lchip("Storage", i.disk_cap_mb ? mb(i.disk_cap_mb) : "\u2014") +
         lchip("Auto-start", i.autostart ? "On" : "Off", i.autostart) +
+        (i.alpha_av ? lchip("Cam & Mic", "Alpha", true) : "") +
+        (imgPending(i.name) ? lchip("Update", "Ready", true) : "") +
         '</div><button class="btn sm" data-tune="' + h(i.name) + '">' + I.tune + "Edit</button>" +
       "</section>" +
       '<section class="mc-actions">' + actions +
@@ -1209,6 +1215,8 @@
           '<button data-logs="' + h(i.name) + '">' + I.logs + "Container logs</button>" +
           (i.profile === "kasm" ? "" : '<button data-act="repair" title="Recreate it on the newest layer; files are kept">' +
             I.restart + "Repair</button>") +
+          (imgPending(i.name) ? '<button data-act="refresh" title="Move it to the newest Selkies image now; files are kept">' +
+            I.upd + "Update now</button>" : "") +
           '<button data-tune="' + h(i.name) + '">' + I.tune + "Edit limits</button>" +
           '<button data-act="idle" title="Stop it when nobody has it open">' + I.stop + "Stop when idle\u2026</button>" +
           "<hr>" +
@@ -1459,6 +1467,10 @@
       return ask({ title: "Repair " + name + "?", text: "It\u2019s recreated on the newest Selkies Forge layer (first-run fixes, screen agent, crash supervisor). Your files in /config are kept; it restarts.", ok: "Repair" })
         .then(function (a) { if (a) runAction(name, act, {}); });
     }
+    if (act === "refresh") {
+      return ask({ title: "Update " + name + " now?", text: "It\u2019s recreated on the newest Selkies image with the forge layer on top. Your files in /config and its settings are kept; anyone using it is disconnected for about half a minute.", ok: "Update now" })
+        .then(function (a) { if (a) runAction(name, act, {}); });
+    }
     if (act === "tunnel") {
       var inst = S.instances.filter(function (x) { return x.name === name; })[0];
       if (inst && !inst.auth) {
@@ -1568,7 +1580,7 @@
     var L = i.limits || {};
     var cur = {
       mem: L.memory_mb || 1024, cpu: L.cpus || 1, shm: L.shm_mb || 256,
-      disk: i.disk_cap_mb || 10240, auto: !!i.autostart,
+      disk: i.disk_cap_mb || 10240, auto: !!i.autostart, av: !!i.alpha_av,
       display: (i.display || "").indexOf("fixed") === 0 ? "fixed" : (i.display === "fit" ? "fit" : "auto"),
       res: (i.display || "").indexOf("fixed:") === 0 ? i.display.slice(6) : ""
     };
@@ -1584,6 +1596,8 @@
       slider("tDisk", "Storage", 5120, maxDisk, 1024, cur.disk, mb,
         S.host.quota_support ? "restarts it" : "restarts it \u00b7 tracked budget") +
       toggle("tAuto", cur.auto, "Start with Docker", "on: comes back after a reboot. off: only when you start it") +
+      (i.profile === "kasm" ? "" : toggle("tAv", cur.av, "Alpha: Cam & Mic passthrough",
+        "apps see a webcam and a mic; viewers pick in the Selkies side panel (\u201cAlpha - Cam & Mic passthrough\u201d) whether theirs pass through \u00b7 restarts it")) +
       (i.profile === "kasm" ? "" : screenField("t", (catEntry(i.entry_id) || {}).display || "fit",
         cur.display, cur.res || "1920x1080")) +
       '<div class="row" style="margin-top:16px"><span class="sub" id="tNote" style="margin:0;flex:1"></span>' +
@@ -1595,6 +1609,7 @@
       return {
         mem: Number($("#tMem").value), cpu: Number($("#tCpu").value),
         shm: Number($("#tShm").value), disk: Number($("#tDisk").value), auto: $("#tAuto").checked,
+        av: $("#tAv") ? $("#tAv").checked : cur.av,
         display: $("#tDisplay") ? $("#tDisplay").value : cur.display,
         res: $("#tRes") ? $("#tRes").value : cur.res
       };
@@ -1602,7 +1617,7 @@
     function note() {
       var c = changed();
       var screen = c.display !== cur.display || (c.display === "fixed" && c.res !== cur.res);
-      var restart = c.shm !== cur.shm || c.disk !== cur.disk || screen;
+      var restart = c.shm !== cur.shm || c.disk !== cur.disk || screen || c.av !== cur.av;
       var any = restart || c.mem !== cur.mem || c.cpu !== cur.cpu || c.auto !== cur.auto;
       $("#tNote").textContent = !any ? "Nothing changed yet." :
         restart ? "This restarts the desktop to apply (about half a minute). Files are kept." :
@@ -1628,13 +1643,14 @@
       if (c.shm !== cur.shm) body.shm_mb = c.shm;
       if (c.disk !== cur.disk) body.disk_mb = c.disk;
       if (c.auto !== cur.auto) body.autostart = c.auto;
+      if (c.av !== cur.av) body.alpha_av = c.av;
       if (c.display !== cur.display || (c.display === "fixed" && c.res !== cur.res)) {
         body.display = c.display;
         body.resolution = c.res;
       }
       var btn = $("#tApply");
       btn.disabled = true;
-      var rec = body.shm_mb || body.disk_mb || body.display;
+      var rec = body.shm_mb || body.disk_mb || body.display || body.alpha_av !== undefined;
       btn.textContent = rec ? "Recreating\u2026" : "Applying\u2026";
       if (S.drawerName === name && rec) closeDrawer();
       api("/api/instance/" + encodeURIComponent(name) + "/retune", { body: body })
@@ -1823,6 +1839,7 @@
   /* ---------------------------------------------------------------- host */
   function renderHost() {
     renderHostLife();
+    renderImgUpd();
     renderSpace();
     api("/api/doctor").then(function (d) {
       var hst = d.host;
@@ -1951,6 +1968,51 @@
         ev.target.checked = !on;
       }).then(function () { ev.target.disabled = false; });
     };
+  }
+
+  /* ------------------------------------------------- desktop image updates */
+  function imgPending(name) { return !!(S.imgUpd && (S.imgUpd.pending || []).indexOf(name) >= 0); }
+
+  function pollImgUpd() {
+    api("/api/image-updates").then(function (r) {
+      var before = JSON.stringify((S.imgUpd || {}).pending || []);
+      S.imgUpd = r;
+      if (JSON.stringify(r.pending || []) !== before) { S.instKey = ""; refreshInstances(); }
+    }).catch(function () {}).then(function () { setTimeout(pollImgUpd, 60000); });
+  }
+
+  function renderImgUpd() {
+    var el = $("#hostImg");
+    if (!el) return;
+    api("/api/image-updates").then(function (r) {
+      S.imgUpd = r;
+      var when = function (t) { return t ? new Date(t * 1000).toLocaleString() : "not yet"; };
+      el.innerHTML = toggle("imgAuto", !!r.auto, "Keep desktops on the newest Selkies",
+          "every " + Math.round(r.every_s / 3600) + " h it pulls newer images and puts the forge layer back on top " +
+          "(Cam & Mic passthrough and every fix included). Stopped desktops move at once; running ones once nobody has " +
+          "watched them for " + Math.round(r.idle_s / 60) + " min. Files are kept.") +
+        '<dl class="kv" style="margin-top:12px"><dt>Last check</dt><dd>' + h(when(r.checked_at)) +
+        (r.error ? ' <span class="muted">' + h(r.error) + "</span>" : "") + "</dd>" +
+        "<dt>Waiting to move</dt><dd>" + ((r.pending || []).length ? h(r.pending.join(", ")) +
+          ' <span class="muted">' + ((r.waiting || []).length ? "in use right now" : "on the next pass") + "</span>" : "none, all current") + "</dd>" +
+        ((r.failed || []).length ? "<dt>Failed</dt><dd>" + h(r.failed.map(function (f) { return f.name + ": " + f.error; }).join("; ")) + "</dd>" : "") +
+        "</dl>" +
+        '<div class="row" style="margin-top:12px"><button class="btn sm" id="imgCheck" type="button">' + I.upd + "Check now</button></div>";
+      $("#imgAuto").onchange = function (ev) {
+        var on = ev.target.checked;
+        ev.target.disabled = true;
+        api("/api/image-updates", { body: { auto: on } }).then(function () {
+          toast(on ? "Desktops stay up to date" : "Desktop image updates off", "", "ok");
+        }).catch(function (e) { toast("Could not change that", e.message, "bad"); ev.target.checked = !on; })
+          .then(function () { ev.target.disabled = false; });
+      };
+      $("#imgCheck").onclick = function () {
+        this.disabled = true;
+        api("/api/image-updates/check", { body: {} }).then(function () {
+          toast("Checking for newer desktop images", "progress shows under Jobs", "ok");
+        }).catch(function (e) { toast("Check failed", e.message, "bad"); });
+      };
+    }).catch(function (x) { el.innerHTML = '<div class="warnbox bad">' + h(x.message) + "</div>"; });
   }
 
   /* ------------------------------------------------------------- updates */

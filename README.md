@@ -119,6 +119,9 @@ A launch only counts when a window manager is up and stays up. No wizards fallin
 ### 🩹 Self-healing
 Desktops that crash are restarted (and logged). Daemon blips are retried. A crash loop gets a rescue session that shows you the log. Any launch can be cancelled cleanly.
 
+### 🎥 Cam & Mic, always current
+Alpha: pass your **webcam and microphone** into a desktop, from a section in the Selkies side panel. Desktops also **stay on the newest Selkies** by themselves, with every forge fix put back on top. [How](docs/alpha-cam-mic.md)
+
 </td>
 <td valign="top">
 
@@ -236,6 +239,7 @@ Everything lives in **[`docs/`](docs/README.md)**:
 | [The web UI](docs/web-ui.md) | [HTTP API](docs/api.md) | [The catalog](docs/catalog.md) |
 | [Day to day](docs/operations.md): boot, updates, restore, disk | [Security](docs/security.md) | [Configuration](docs/configuration.md) |
 | [Addons](docs/addons.md): using them, writing one | [The example addon](addons/hello-forge/) | |
+| [Cam & Mic passthrough (alpha) and image updates](docs/alpha-cam-mic.md) | | |
 | [Troubleshooting](docs/troubleshooting.md) · [FAQ](docs/faq.md) | | |
 
 ## 🔧 Build it yourself

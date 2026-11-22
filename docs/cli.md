@@ -120,8 +120,9 @@ python3 ~/.selkies-forge/app/engine.py --help
 | `backup NAME [--with-cache]`, `backups [--name N]`, `restore-backup NAME FILE`, `delete-backup FILE` | Backups, streamed like a launch |
 | `clone NAME [--as NEW] [--tunnel]`, `clone --from-backup FILE [--as NEW]` | A new desktop with a copy of another's files, or of a backup's |
 | `idle NAME MIN\|0\|default` | The idle limit |
-| `do NAME start\|stop\|restart\|remove\|tunnel\|untunnel\|repair [--purge]` | Act on a desktop |
-| `retune NAME [--memory] [--cpus] [--shm] [--disk] [--autostart on\|off]` | Change limits (live, or by recreating) |
+| `do NAME start\|stop\|restart\|remove\|tunnel\|untunnel\|repair\|refresh [--purge]` | Act on a desktop (`refresh`: move it to the newest image) |
+| `retune NAME [--memory] [--cpus] [--shm] [--disk] [--autostart on\|off] [--alpha-av on\|off]` | Change limits (live, or by recreating); `--alpha-av`: [Cam & Mic passthrough](alpha-cam-mic.md) |
+| `image-updates [--check] [--auto on\|off]` | [Desktop image updates](alpha-cam-mic.md#desktop-image-updates): status, pull now, on/off |
 | `instances`, `stats`, `status` | The live view, as JSON |
 | `list [--quick] [--runnable] [--family F] [--format json\|tsv]`, `info ID`, `dockerfile ID` | The catalog |
 | `smart [--taste T] [--purpose P] [--family F] [--no-build]` | The chooser |

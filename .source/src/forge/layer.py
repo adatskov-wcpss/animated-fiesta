@@ -505,6 +505,17 @@ window_manager=openbox
 LQEOF
 fi
 
+# --- Alpha: Cam & Mic passthrough. forge-av.js shows its side-panel section
+# only where this flag says the forge turned the feature on for this desktop.
+for d in /usr/share/selkies/*/ /lsiopy/lib/python3*/site-packages/selkies/selkies_web/; do
+  [ -f "$d/forge-av.js" ] || continue
+  if [ "${FORGE_ALPHA_AV:-0}" = 1 ]; then
+    printf '{"on":true}\n' > "$d/forge-av.json" && chmod 644 "$d/forge-av.json"
+  else
+    rm -f "$d/forge-av.json"
+  fi
+done
+
 # Everything above was written as root; hand it all to the desktop user
 # (a root-owned ~/.local broke xmonad and gnome-session's migrations).
 chown -R abc:abc "$H/.config" "$H/.local" "$H/.e" "$H/.i3" 2>/dev/null || true
@@ -1074,6 +1085,344 @@ SCREEN_GUARD = r"""/* Selkies Forge screen guard: see forge/layer.py. */
 """
 
 
+# Alpha: Cam & Mic passthrough. Selkies 2 already carries the viewer's camera
+# and microphone into the desktop (a V4L2 device served through its interposer,
+# and the SelkiesVirtualMic PulseAudio source); runner.alpha_av_env turns both
+# uplinks on in "demand" mode so apps always see a webcam and a mic. This script
+# adds the side-panel section that decides, per viewer, whether their real
+# devices pass through (Off / When an app uses it / Always on), which ones, with
+# a preview and a level meter. It gates Selkies' own getUserMedia calls and
+# drives its toggles with the same pipelineControl messages its buttons send.
+# It only acts where the seed wrote forge-av.json (FORGE_ALPHA_AV=1).
+AV_PASSTHROUGH = r"""/* Selkies Forge: Alpha - Cam & Mic passthrough. See forge/layer.py.
+   Selkies 2 already carries a camera and microphone uplink into the desktop (a V4L2 device through its
+   interposer, and the SelkiesVirtualMic source). This adds a side-panel section to choose, per device:
+   Off, "When an app uses it" (Selkies' capture-on-demand) or "Always on", which camera/mic to send, and
+   shows a preview and a level meter. It only acts where the forge turned the feature on (forge-av.json). */
+(function () {
+  "use strict";
+  if (window.__forgeAV) return;
+  window.__forgeAV = true;
+  var md = navigator.mediaDevices;
+  /* Browsers only offer the camera and mic on secure pages (https, or localhost): elsewhere the section
+     still shows, saying so, and Selkies is left alone. */
+  var capable = !!(md && md.getUserMedia);
+
+  var PFX = (location.origin + location.pathname).replace(/[^a-zA-Z0-9._-]/g, "_") + "_forge_av_";
+  function get(k, d) { try { var v = localStorage.getItem(PFX + k); return v === null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem(PFX + k, v); } catch (e) {} }
+
+  var DEV = { webcam: "camera", microphone: "microphone" };
+  var S = {
+    on: null,
+    mode: { webcam: get("cam", "off"), microphone: get("mic", "off") },
+    dev: { webcam: get("camDev", ""), microphone: get("micDev", "") },
+    open: get("open", "1") === "1",
+    sending: { webcam: false, microphone: false },
+    track: { webcam: null, microphone: null },
+    blocked: { webcam: false, microphone: false },
+    err: { webcam: "", microphone: "" },
+    kicks: { webcam: 0, microphone: 0 },
+    lastKick: { webcam: 0, microphone: 0 },
+    pending: { webcam: false, microphone: false },
+    connected: false,
+    devices: { webcam: [], microphone: [] }
+  };
+
+  var ready = fetch(new URL("forge-av.json", location.href).href, { cache: "no-store", credentials: "same-origin" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { S.on = !!(j && j.on); }, function () { S.on = false; });
+
+  /* ---- the gate: every capture Selkies makes goes through getUserMedia ---- */
+  var orig = capable ? md.getUserMedia.bind(md) : null;
+  var enumerate = capable && md.enumerateDevices ? md.enumerateDevices.bind(md) : null;
+  function active() { return S.on && !!document.getElementById("forge-av-section"); }
+  function fromDashboard() {
+    var st = ""; try { st = new Error().stack || ""; } catch (e) {}
+    return /\/assets\/index-[^\/\s)]*\.js/.test(st) && !/selkies-core/.test(st);
+  }
+  function denied(what) {
+    try { return new DOMException(what + " passthrough is off (Alpha panel)", "NotAllowedError"); }
+    catch (e) { var x = new Error(what + " passthrough is off"); x.name = "NotAllowedError"; return x; }
+  }
+  function withDevice(v, id) {
+    var o = (v && typeof v === "object") ? Object.assign({}, v) : {};
+    o.deviceId = { exact: id };
+    return o;
+  }
+  if (capable) md.getUserMedia = function (c) {
+    if (fromDashboard()) return orig(c);
+    return ready.then(function () {
+      if (!active()) return orig(c);
+      var want = { webcam: !!(c && c.video), microphone: !!(c && c.audio) };
+      var k;
+      for (k in want) {
+        if (want[k] && S.mode[k] === "off") { S.blocked[k] = true; render(); return Promise.reject(denied(DEV[k])); }
+      }
+      for (k in want) if (want[k]) S.pending[k] = true;
+      var c2 = Object.assign({}, c);
+      if (want.webcam && S.dev.webcam) c2.video = withDevice(c.video, S.dev.webcam);
+      if (want.microphone && S.dev.microphone) c2.audio = withDevice(c.audio, S.dev.microphone);
+      return orig(c2).catch(function (e) {
+        if (c2.video !== c.video || c2.audio !== c.audio) {
+          if (e && (e.name === "OverconstrainedError" || e.name === "NotFoundError" || e.name === "NotReadableError")) return orig(c);
+        }
+        throw e;
+      }).then(function (stream) {
+        for (k in want) if (want[k]) { S.err[k] = ""; S.blocked[k] = false; S.pending[k] = false; }
+        stream.getVideoTracks().forEach(function (t) { S.track.webcam = t; });
+        stream.getAudioTracks().forEach(function (t) { S.track.microphone = t; });
+        listDevices(); render();
+        return stream;
+      }, function (e) {
+        for (k in want) if (want[k]) S.pending[k] = false;
+        for (k in want) if (want[k]) S.err[k] = (e && e.name === "NotAllowedError")
+          ? "Your browser blocked the " + DEV[k] + ". Allow it from the address bar, then pick a mode again."
+          : "Couldn't open the " + DEV[k] + (e && e.message ? ": " + e.message : ".");
+        render();
+        throw e;
+      });
+    });
+  };
+
+  /* Selkies pops an alert() whenever a capture fails. A refusal from this panel is a choice, not an error
+     (with the device Off, an app opening it would otherwise pop "Webcam error: NotAllowedError" each time),
+     so only those alerts are swallowed; the panel shows the state instead. */
+  var nativeAlert = window.alert;
+  if (typeof nativeAlert === "function") window.alert = function (msg) {
+    if (typeof msg === "string" && msg.indexOf("passthrough is off (Alpha panel)") >= 0) return;
+    return nativeAlert.apply(window, arguments);
+  };
+
+  /* ---- talking to Selkies' own client ---- */
+  function control(k, on) { window.postMessage({ type: "pipelineControl", pipeline: k, enabled: !!on }, location.origin); }
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || typeof e.data !== "object") return;
+    var d = e.data;
+    if (d.type !== "sidebarButtonStatusUpdate" && d.type !== "pipelineStatusUpdate") return;
+    if (typeof d.webcam === "boolean") S.sending.webcam = d.webcam;
+    if (typeof d.microphone === "boolean") S.sending.microphone = d.microphone;
+    if (d.type === "sidebarButtonStatusUpdate") S.connected = true;
+    alwaysOn();
+    render();
+  });
+  function live(k) { var t = S.track[k]; return !!(t && t.readyState === "live"); }
+  /* "Always on": ask Selkies to start the device until it is live. Selkies ignores the request until its
+     connection is up (newer clients only post their status when something changes, so there is no reliable
+     "connected" signal to wait for); never while a browser prompt is open, never after an error, at most 40 tries. */
+  function alwaysOn() {
+    if (!active()) return;
+    var now = Date.now();
+    ["webcam", "microphone"].forEach(function (k) {
+      if (S.mode[k] !== "on" || live(k) || S.pending[k] || S.err[k] || S.kicks[k] >= 40) return;
+      if (now - S.lastKick[k] < 3000) return;
+      S.kicks[k]++; S.lastKick[k] = now;
+      control(k, true);
+    });
+  }
+  function setMode(k, m) {
+    var was = S.mode[k];
+    S.mode[k] = m; put(k === "webcam" ? "cam" : "mic", m);
+    S.err[k] = ""; S.kicks[k] = 0; S.lastKick[k] = 0;
+    if (m === "off") { if (live(k) || S.sending[k]) control(k, false); }
+    else if (m === "on") alwaysOn();
+    else if (was === "off" && S.blocked[k]) control(k, true);  /* an app was already asking */
+    render();
+  }
+  function setDevice(k, id) {
+    S.dev[k] = id; put(k === "webcam" ? "camDev" : "micDev", id);
+    if (live(k)) { control(k, false); setTimeout(function () { control(k, true); }, 400); }
+  }
+  function listDevices() {
+    if (!enumerate) return;
+    enumerate().then(function (all) {
+      S.devices.webcam = all.filter(function (d) { return d.kind === "videoinput"; });
+      S.devices.microphone = all.filter(function (d) { return d.kind === "audioinput" && d.deviceId !== "default" && d.deviceId !== "communications"; });
+      fillDevices();
+    }, function () {});
+  }
+  if (capable && md.addEventListener) md.addEventListener("devicechange", listDevices);
+
+  /* ---- the side-panel section ---- */
+  var CSS = "#forge-av-section .fav-title{display:flex;align-items:center;gap:8px;margin:0}" +
+    "#forge-av-section .fav-badge{font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:999px;" +
+    "background:var(--accent-soft,#ec489924);color:var(--accent-text,#f9a8d4);border:1px solid var(--accent-border,#ec489973)}" +
+    "#forge-av-section .fav-note{margin:0 0 12px;font-size:12px;color:var(--text-muted,#aeb9c9)}" +
+    "#forge-av-section select+select{margin-top:2px}" +
+    "#forge-av-section .fav-preview{position:relative;aspect-ratio:16/9;border-radius:var(--radius,8px);overflow:hidden;" +
+    "background:var(--surface-inset,#12161d);border:1px solid var(--border-soft,#2b3441)}" +
+    "#forge-av-section video{width:100%;height:100%;object-fit:cover;display:block}" +
+    "#forge-av-section .fav-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;" +
+    "font-size:12px;color:var(--text-muted,#aeb9c9);text-align:center;padding:8px}" +
+    "#forge-av-section .fav-meter{height:8px;border-radius:999px;background:var(--surface-inset,#12161d);" +
+    "border:1px solid var(--border-soft,#2b3441);overflow:hidden}" +
+    "#forge-av-section .fav-meter i{display:block;height:100%;width:0;background:var(--accent,#ec4899);transition:width .08s}" +
+    "#forge-av-section .fav-state{font-size:12px;color:var(--text-muted,#aeb9c9);display:flex;gap:6px;align-items:flex-start}" +
+    "#forge-av-section .fav-dot{flex:none;width:8px;height:8px;border-radius:50%;margin-top:5px;background:var(--border-strong,#6e7b94)}" +
+    "#forge-av-section .fav-dot.on{background:#34d399;box-shadow:0 0 0 3px #34d39933}" +
+    "#forge-av-section .fav-dot.wait{background:#fbbf24}" +
+    "#forge-av-section .fav-state.err{color:#fca5a5}#forge-av-section .fav-state.err .fav-dot{background:#f87171}";
+  var CHEV_DOWN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+  var CHEV_UP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
+  var MODES = [["off", "Off"], ["auto", "When an app uses it"], ["on", "Always on"]];
+  var el = null, ui = {}, NATIVE_ICON = "";
+
+  function h(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var a in (attrs || {})) {
+      if (a === "text") n.textContent = attrs[a]; else if (a === "html") n.innerHTML = attrs[a]; else n.setAttribute(a, attrs[a]);
+    }
+    (kids || []).forEach(function (k) { if (k) n.appendChild(k); });
+    return n;
+  }
+  function modeSelect(k) {
+    var s = h("select", { id: "forge-av-" + k + "-mode" });
+    MODES.forEach(function (m) { s.appendChild(h("option", { value: m[0], text: m[1] })); });
+    s.value = S.mode[k];
+    s.addEventListener("change", function () { setMode(k, s.value); });
+    return s;
+  }
+  function devSelect(k) {
+    var s = h("select", { id: "forge-av-" + k + "-dev", "aria-label": "Which " + DEV[k] });
+    s.addEventListener("change", function () { setDevice(k, s.value); });
+    return s;
+  }
+  function fillDevices() {
+    ["webcam", "microphone"].forEach(function (k) {
+      var s = ui[k + "Dev"]; if (!s) return;
+      var cur = S.dev[k];
+      s.innerHTML = "";
+      s.appendChild(h("option", { value: "", text: "Browser default " + DEV[k] }));
+      S.devices[k].forEach(function (d, i) {
+        s.appendChild(h("option", { value: d.deviceId, text: d.label || (k === "webcam" ? "Camera " : "Microphone ") + (i + 1) }));
+      });
+      if (cur && !S.devices[k].some(function (d) { return d.deviceId === cur; })) s.appendChild(h("option", { value: cur, text: "Saved " + DEV[k] }));
+      s.value = cur;
+    });
+  }
+  function build() {
+    if (!document.getElementById("forge-av-style")) document.head.appendChild(h("style", { id: "forge-av-style", text: CSS }));
+    ui.icon = h("span", { "class": "section-toggle-icon" });
+    ui.header = h("div", { "class": "sidebar-section-header", role: "button", tabindex: "0", "aria-controls": "forge-av-content" }, [
+      h("h3", { "class": "fav-title" }, [document.createTextNode("Alpha - Cam & Mic passthrough"), h("span", { "class": "fav-badge", text: "ALPHA" })]),
+      ui.icon
+    ]);
+    function toggle() { S.open = !S.open; put("open", S.open ? "1" : "0"); render(); }
+    ui.header.addEventListener("click", toggle);
+    ui.header.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    ui.webcamDev = devSelect("webcam"); ui.microphoneDev = devSelect("microphone");
+    ui.video = h("video", { muted: "", playsinline: "", autoplay: "" }); ui.video.muted = true;
+    ui.videoEmpty = h("div", { "class": "fav-empty" });
+    ui.meter = h("i");
+    ui.webcamState = h("div", { "class": "fav-state" }); ui.microphoneState = h("div", { "class": "fav-state" });
+    ui.webcamMode = modeSelect("webcam"); ui.microphoneMode = modeSelect("microphone");
+    if (!capable) {
+      ui.content = h("div", { "class": "sidebar-section-content", id: "forge-av-content" }, [
+        h("p", { "class": "fav-note", text: "Your browser only shares a camera and microphone with secure pages. Open this desktop through its https link (or on localhost) to pass yours through." })
+      ]);
+      el = h("div", { "class": "sidebar-section", id: "forge-av-section" }, [ui.header, ui.content]);
+      return el;
+    }
+    ui.content = h("div", { "class": "sidebar-section-content", id: "forge-av-content" }, [
+      h("p", { "class": "fav-note", text: "Send your camera and microphone into this desktop. Apps inside always see a webcam and a mic; they get your real ones only when you allow it here." }),
+      h("div", { "class": "dev-setting-item" }, [
+        h("label", { "for": "forge-av-webcam-mode", text: "Camera" }), ui.webcamMode, ui.webcamDev,
+        h("div", { "class": "fav-preview" }, [ui.video, ui.videoEmpty]), ui.webcamState
+      ]),
+      h("div", { "class": "dev-setting-item" }, [
+        h("label", { "for": "forge-av-microphone-mode", text: "Microphone" }), ui.microphoneMode, ui.microphoneDev,
+        h("div", { "class": "fav-meter", title: "Microphone level" }, [ui.meter]), ui.microphoneState
+      ])
+    ]);
+    ui.content.addEventListener("click", function () { if (actx && actx.state === "suspended") actx.resume().catch(function () {}); });
+    el = h("div", { "class": "sidebar-section", id: "forge-av-section" }, [ui.header, ui.content]);
+    fillDevices();
+    return el;
+  }
+  function stateOf(k) {
+    if (S.err[k]) return ["err", S.err[k]];
+    if (live(k)) return ["on", "Sending your " + DEV[k] + " to the desktop"];
+    if (S.mode[k] === "off") return S.blocked[k]
+      ? ["wait", "An app in the desktop wants your " + DEV[k] + ". Pick a mode above to allow it."]
+      : ["", "Off. Apps see a " + (k === "webcam" ? "blank camera" : "silent microphone") + "."];
+    if (S.mode[k] === "on") return ["wait", S.pending[k] ? "Waiting for your browser to allow it…" : "Starting…"];
+    return ["wait", "Ready. Turns on when an app in the desktop opens the " + DEV[k] + "."];
+  }
+  var lastVideo = null;
+  function render() {
+    if (!el) return;
+    el.querySelector(".sidebar-section-header").setAttribute("aria-expanded", S.open ? "true" : "false");
+    if (NATIVE_ICON) { ui.icon.innerHTML = NATIVE_ICON; ui.icon.style.transform = S.open ? "rotate(180deg)" : ""; }
+    else ui.icon.innerHTML = S.open ? CHEV_UP : CHEV_DOWN;
+    ui.content.style.display = S.open ? "" : "none";
+    if (!capable) return;
+    ["webcam", "microphone"].forEach(function (k) {
+      if (ui[k + "Mode"].value !== S.mode[k]) ui[k + "Mode"].value = S.mode[k];
+      var st = stateOf(k), box = ui[k + "State"];
+      box.className = "fav-state" + (st[0] === "err" ? " err" : "");
+      box.innerHTML = "";
+      box.appendChild(h("span", { "class": "fav-dot" + (st[0] === "on" ? " on" : st[0] === "wait" ? " wait" : "") }));
+      box.appendChild(h("span", { text: st[1] }));
+    });
+    var vt = live("webcam") && S.open ? S.track.webcam : null;
+    if (vt !== lastVideo) {
+      lastVideo = vt;
+      ui.video.srcObject = vt ? new MediaStream([vt]) : null;
+      if (vt) ui.video.play().catch(function () {});
+    }
+    ui.videoEmpty.textContent = vt ? "" : (S.mode.webcam === "off" ? "Camera off" : "Not sending yet");
+    ui.videoEmpty.style.display = vt ? "none" : "";
+    meter();
+  }
+
+  /* level meter: only while the section is open and the mic is live */
+  var actx = null, an = null, srcTrack = null, buf = null, raf = 0;
+  function meter() {
+    var t = live("microphone") && S.open ? S.track.microphone : null;
+    if (t === srcTrack) return;
+    srcTrack = t;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (!t) { ui.meter.style.width = "0"; if (actx) { actx.close().catch(function () {}); actx = null; } return; }
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      an = actx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize);
+      actx.createMediaStreamSource(new MediaStream([t])).connect(an);
+    } catch (e) { return; }
+    (function loop() {
+      if (srcTrack !== t) return;
+      if (t.readyState !== "live") { srcTrack = null; ui.meter.style.width = "0"; render(); return; }
+      an.getByteTimeDomainData(buf);
+      var peak = 0; for (var i = 0; i < buf.length; i++) peak = Math.max(peak, Math.abs(buf[i] - 128));
+      ui.meter.style.width = Math.min(100, Math.round(peak / 128 * 160)) + "%";
+      raf = requestAnimationFrame(loop);
+    })();
+  }
+
+  /* keep the section in the sidebar (React may re-render it away) and notice tracks Selkies stopped */
+  var seenEnded = { webcam: null, microphone: null };
+  function tick() {
+    if (S.on !== true) return;
+    var sb = document.querySelector(".sidebar");
+    if (sb && !document.getElementById("forge-av-section")) {
+      var first = sb.querySelector(".sidebar-section");
+      if (first) {
+        var ic = first.querySelector(".section-toggle-icon");
+        /* the panel's own closed-section caret, so ours matches */
+        if (!NATIVE_ICON && ic && first.getAttribute("aria-expanded") !== "true" &&
+            !first.querySelector(".sidebar-section-content")) NATIVE_ICON = ic.innerHTML;
+        first.parentNode.insertBefore(el || build(), first); listDevices(); render(); alwaysOn(); }
+    }
+    ["webcam", "microphone"].forEach(function (k) {
+      var t = S.track[k];
+      if (t && t.readyState === "ended" && seenEnded[k] !== t) { seenEnded[k] = t; render(); }
+    });
+    alwaysOn();
+  }
+  ready.then(function () { if (S.on) { tick(); setInterval(tick, 800); } });
+})();
+"""
+
+
 def files(startwm=None):
     """{path in build context: (content, mode)} for the forge layer."""
     out = {
@@ -1083,6 +1432,7 @@ def files(startwm=None):
         "forge/bwrap": (BWRAP_SHIM, 0o755),
         "forge/wallpaper.jpg": (wallpaper_bytes(), 0o644),
         "forge/screen-guard.js": (SCREEN_GUARD, 0o644),
+        "forge/forge-av.js": (AV_PASSTHROUGH, 0o644),
         "s6/init-forge/type": ("oneshot\n", 0o644),
         "s6/init-forge/up": ("/usr/local/share/forge/seed\n", 0o644),
         "s6/init-forge/dependencies.d/init-config": ("", 0o644),
@@ -1107,12 +1457,15 @@ def dockerfile(base_image, label, entry_id, digest, startwm=False):
         " /etc/s6-overlay/s6-rc.d/svc-forge-agent/run"
         " && if [ -x /usr/bin/bwrap ]; then cp -f /usr/local/share/forge/bwrap /usr/local/bin/bwrap; fi"
         " && chmod 644 /usr/local/share/forge/wallpaper.jpg /usr/local/share/forge/screen-guard.js"
+        " /usr/local/share/forge/forge-av.js"
         # The screen guard goes first in <head> of every Selkies page (the
         # dashboards init-nginx copies to web/ at boot, and the server's own).
         " && for f in /usr/share/selkies/*/index.html /lsiopy/lib/python3*/site-packages/selkies/selkies_web/index.html; do"
         " [ -f \"$f\" ] || continue;"
         " cp -f /usr/local/share/forge/screen-guard.js \"$(dirname \"$f\")/forge-screen.js\";"
         " grep -q forge-screen.js \"$f\" || sed -i 's|<head>|<head><script src=\"forge-screen.js\"></script>|' \"$f\" || true;"
+        " cp -f /usr/local/share/forge/forge-av.js \"$(dirname \"$f\")/forge-av.js\";"
+        " grep -q forge-av.js \"$f\" || sed -i 's|<script src=\"forge-screen.js\"></script>|&<script src=\"forge-av.js\"></script>|' \"$f\" || true;"
         " done"
         " && mkdir -p /etc/s6-overlay/s6-rc.d/user/contents.d /etc/s6-overlay/s6-rc.d/svc-de/dependencies.d"
         " && touch /etc/s6-overlay/s6-rc.d/user/contents.d/init-forge"

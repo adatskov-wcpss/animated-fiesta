@@ -30,7 +30,10 @@ class ScreenGuardTest(unittest.TestCase):
                         "guard": layer.SCREEN_GUARD}
         out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
         self.assertEqual(out.returncode, 0, out.stderr)
-        return json.loads(out.stdout)
+        st = json.loads(out.stdout)
+        # the one-time H.264 reset (2.0.2) marks every browser; it is not a scaling setting
+        st.pop(P + "forge_h264", None)
+        return st
 
     def test_4k_at_200_percent_gets_css_scaling(self):
         s = self.run_guard(1920, 1080, 2)

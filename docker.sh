@@ -36,7 +36,7 @@
 
 set -uo pipefail
 
-FORGE_VERSION="2.0.2"
+FORGE_VERSION="2.1.0"
 FORGE_HOME="${FORGE_HOME:-$HOME/.selkies-forge}"
 FORGE_APP="$FORGE_HOME/app"
 FORGE_STATE="$FORGE_HOME/state"
@@ -532,27 +532,28 @@ FORGE_SHA_FORGE_ADDONS_PY="8838b0d65bb5ecb1052421cefb644071318e441be206ae43d6e78
 FORGE_SHA_FORGE_BACKUPS_PY="a7dbe4d9d15202209a1526774f2e42c493285cd429409ebd98fe3bc7eaa14003"
 FORGE_SHA_FORGE_BURROW_PY="f052dd40b14e1ad6e62cf622826f5195481db41af5397f4ea84cfa7040e4f04c"
 FORGE_SHA_FORGE_CATALOG_PY="bce6dd57a84a38ce62d56271072503f23fd6d54753441153adb265b7cd35decb"
-FORGE_SHA_FORGE_CLI_PY="dde6edb60779641f49c389fc38b3e8eeee7cd0d93e0c45d4dd0bac633b15e2f1"
+FORGE_SHA_FORGE_CLI_PY="2ab9253189dcd12c7c14484a52ff9fa495662cc294ef2086f398da472b8b9499"
 FORGE_SHA_FORGE_DOCTOR_PY="332006e52cd215696281fbea03eeca553dcdb59fae06f761d878fcd972cead9c"
 FORGE_SHA_FORGE_EVENTS_PY="3580b5654e071cb6e59f44c90dcfec9f5ea5d53358190e12722bf6017c497712"
 FORGE_SHA_FORGE_GPU_PY="18d779546907e20d334ca27f331d926c33b480b16c560d4ba265b55e0aca4cb3"
 FORGE_SHA_FORGE_HEALTH_PY="ee292cbf761b40ae09b5a7689ff4b5dd6699d5ba6147a7d0dabdbda0ca94788f"
 FORGE_SHA_FORGE_HOST_PY="3cc811b6ed8e8bf76402250d320dd8e0f91315b8ba8f1a1aaeb75184c1382116"
+FORGE_SHA_FORGE_IMAGE_UPDATES_PY="1593e507cbdd0c4e7f6cb6717de094b3bbfde3478a244eaf5e863937195d8218"
 FORGE_SHA_FORGE_IMAGES_PY="dc8a0d7f70e43494b1d0e99101c233b92691da41e2c03163214021a64d4fb1a5"
 FORGE_SHA_FORGE_INFO_PY="2c7e4c6fb531f111288902458f75491629b546de65301c9613dda0fd5eb3564f"
 FORGE_SHA_FORGE_JOBS_PY="a78f564dadd53f11560bea39907245a2332f9c35402bc1ebe92dd364a1214c86"
 FORGE_SHA_FORGE_LAUNCH_PY="c6eabb9c8db7236c12c2ff05fff228430441c92d7bc23d617af83b0031e53c5a"
-FORGE_SHA_FORGE_LAYER_PY="61be0e917cefea19fa2d893c13b08c32c58d7951a93bf66e4daed3e6ab537ee8"
+FORGE_SHA_FORGE_LAYER_PY="e908d02861758694b52422ed9284daf73679d4835d021b9447c36e6e6426b44e"
 FORGE_SHA_FORGE_LEDGER_PY="56dc82d992d89020ddc2e8a2e0df43b8fc9db160c058f6d180188e745ae45fa6"
-FORGE_SHA_FORGE_LIFECYCLE_PY="f8be377a840b92046f8aecb49e72373600bdab4e68382fc6d36243c2018206c8"
+FORGE_SHA_FORGE_LIFECYCLE_PY="5920e24454d94912c4326a847b24f79a906e7f35b521f74c0318a9e9cfb9797d"
 FORGE_SHA_FORGE_NETWORK_PY="6a6ec4483eef8b52ddb634f0f22530f178551704a5b3fe06b85c970be3491a8f"
-FORGE_SHA_FORGE_PATHS_PY="36ed7a03e87da188b65306f6badc31529137f18e9ef4eec849b0d642879f557a"
+FORGE_SHA_FORGE_PATHS_PY="4632115d67dde0eb245b4841810840b71c13898c2cf0253fd04d9185110a81bb"
 FORGE_SHA_FORGE_PORTS_PY="b6643ed366d355e7ec4825102296af97de25cfd62bb1532598067703b06a870c"
 FORGE_SHA_FORGE_RECIPES_PY="a39d52d1a2ab541784102aa9ad1c505c3dfce2842b9dd94d999710ca1ce4e40a"
-FORGE_SHA_FORGE_REGISTRY_PY="422a2d09de41f5db4e38072b82006503b0d43344950f7d409ad24788729b7bca"
-FORGE_SHA_FORGE_RUNNER_PY="487911a1fdd2c4eee479138ac9d96c281f0e23cef62895d86902a4d992b1f888"
+FORGE_SHA_FORGE_REGISTRY_PY="b24e332c6b0a3c71037cd2abb8f5efe1084a13c8f07d363819a2f1106636d88b"
+FORGE_SHA_FORGE_RUNNER_PY="563270b3c1fe5265a56223f25fb5569940b6a8744eb3623a486a94d38124a4b5"
 FORGE_SHA_FORGE_SCHEDULER_PY="1eecd9e5cc6cce999fa55eb6330710d68ef43b0f6ba711bd9050d93c32025a37"
-FORGE_SHA_FORGE_SERVER_PY="be904c8fc42261e4591c863adb64b59190f6f9a31ec9f799489c880182163e9f"
+FORGE_SHA_FORGE_SERVER_PY="45a6fb17253be35723e11db0d7d4b1dc421c47bc1e83e87433b96b12b7122d61"
 FORGE_SHA_FORGE_SMART_PY="938528e24012ad5cc524d07a8bf029c11796f9a04f919a7d6fbf64ef305a6c76"
 FORGE_SHA_FORGE_SPACE_PY="370c18a74bea1396490ff8a8654f947572e500aa15b2463179630339ace9a37a"
 FORGE_SHA_FORGE_STATS_PY="342e01783512fed766e667e13b3a3acf28ec53ac8395bf96e180b93f749e8fcc"
@@ -565,16 +566,16 @@ FORGE_SHA_FORGE_WATCHDOG_PY="cf7c3f10ecc3b789071bd10721759ad5cea6d9148e8252dc142
 FORGE_SHA_FORGE_WEBUI_PY="cb7b69d0d755b37fdea803bc48adf385ea2144408f2d9fb69e4e70f09db606eb"
 FORGE_SHA_WEB_ADDONS_JS="3669602e5a9d8d2c23cd67826dd40b63cb3972ae7a23cbbe8fdb4da85a3fb74a"
 FORGE_SHA_WEB_APP_CSS="935fc12ac4b82b911a597a05c5577cbd69a4f9b832e825534a9300cbbbd96ac4"
-FORGE_SHA_WEB_APP_JS="972d6c1b67e05a8f710c7587db0ec54c8b1edf03503e1160597c3fda4f8e9dd6"
+FORGE_SHA_WEB_APP_JS="180c5696f6da0928b563350b572b8fb7f6c7286a8e8b5f9036fb66e9b324e42f"
 FORGE_SHA_WEB_BRANDS_JS="41940af3caeb272b1ba91030ffece7783bdd9ed7eb83f193d1d39f10d5ecca5f"
-FORGE_SHA_WEB_INDEX_HTML="d8b8d2c5ca0609b63fdd1213cac9ac4a92383fa508fc99566d8e9dcbe07e4ac4"
+FORGE_SHA_WEB_INDEX_HTML="d568417dd5db937381ecdbd249c922f32158695e8828b7480f473a3353adf569"
 FORGE_SHA_WEB_LOGOS_JS="cda14786865a4c35fc30c8a3fe90d1ac945966219c9003fc081414ea12a07fb7"
 FORGE_SHA_WEB_TERM_JS="4562ca565db85e10c43c0ca7c7cf33f3726acb2f5b2b1e92f29d6137f7c99e41"
 FORGE_SHA_DATA_INFO_JSON="e49d544627545e1bd1acedddbd5cc3c4932772499efce9da438bb28af9ff9055"
 FORGE_SHA_DATA_SHOTS_JSON="a35b5ab6f311598ba0bf3c350310f60d6cae734af51bf7bc0a2223aee5cfe880"
-FORGE_SHA_SELKIES_CLI="b754ee63f5ffa91a2e447c878977fb78a778d13a529a119449757104dfad44bf"
-FORGE_PAYLOAD_SHA="ad5e4724fe81edef7d2170165bf450c3629792e7a6c08824922b7e67641dd47b"
-FORGE_PAYLOAD_FILES="engine.py forge/__init__.py forge/addons.py forge/backups.py forge/burrow.py forge/catalog.py forge/cli.py forge/doctor.py forge/events.py forge/gpu.py forge/health.py forge/host.py forge/images.py forge/info.py forge/jobs.py forge/launch.py forge/layer.py forge/ledger.py forge/lifecycle.py forge/network.py forge/paths.py forge/ports.py forge/recipes.py forge/registry.py forge/runner.py forge/scheduler.py forge/server.py forge/smart.py forge/space.py forge/stats.py forge/store.py forge/terminal.py forge/tunnels.py forge/updates.py forge/util.py forge/watchdog.py forge/webui.py web/addons.js web/app.css web/app.js web/brands.js web/index.html web/logos.js web/term.js data/info.json data/shots.json selkies-cli"
+FORGE_SHA_SELKIES_CLI="cdf04e55dfecec2b2a1c3db565cd584641e4d8e02885f77a1acdca124aaff10c"
+FORGE_PAYLOAD_SHA="cb26b553d7639c06cb5e19be436bbb4b1b3e0838d8259abe0130aeafff0adfb7"
+FORGE_PAYLOAD_FILES="engine.py forge/__init__.py forge/addons.py forge/backups.py forge/burrow.py forge/catalog.py forge/cli.py forge/doctor.py forge/events.py forge/gpu.py forge/health.py forge/host.py forge/image_updates.py forge/images.py forge/info.py forge/jobs.py forge/launch.py forge/layer.py forge/ledger.py forge/lifecycle.py forge/network.py forge/paths.py forge/ports.py forge/recipes.py forge/registry.py forge/runner.py forge/scheduler.py forge/server.py forge/smart.py forge/space.py forge/stats.py forge/store.py forge/terminal.py forge/tunnels.py forge/updates.py forge/util.py forge/watchdog.py forge/webui.py web/addons.js web/app.css web/app.js web/brands.js web/index.html web/logos.js web/term.js data/info.json data/shots.json selkies-cli"
 
 # Writes the engine and UI into $FORGE_APP, but only when they changed.
 extract_payload() {
@@ -3476,7 +3477,7 @@ def cli_launch_stream(args):
             "gpu": args.gpu, "gpu_device": args.gpu_device, "seccomp_unconfined": args.seccomp,
             "display": args.display, "resolution": args.resolution,
             "health_timeout": args.timeout, "force": args.force,
-            "dry_run": args.dry_run}
+            "dry_run": args.dry_run, "alpha_av": args.alpha_av}
     if args.idle_stop is not None:
         opts["idle_stop"] = args.idle_stop
     if args.user and args.password:
@@ -3743,6 +3744,8 @@ def main(argv=None):
     p.add_argument("--timeout", type=int, default=300)
     p.add_argument("--autostart", action="store_true",
                    help="start this desktop again whenever Docker starts")
+    p.add_argument("--alpha-av", action="store_true",
+                   help="Alpha: pass the viewer's camera and microphone through to the desktop")
     p.add_argument("--force", action="store_true",
                    help="start even if the machine looks short of memory")
     p.add_argument("--display", default="auto", choices=["auto", "fit", "fixed"],
@@ -3782,7 +3785,7 @@ def main(argv=None):
     p = sub.add_parser("do")
     p.add_argument("name")
     p.add_argument("action", choices=["start", "stop", "restart", "remove",
-                                      "tunnel", "untunnel", "repair"])
+                                      "tunnel", "untunnel", "repair", "refresh"])
     p.add_argument("--purge", action="store_true")
     p.add_argument("--subdomain")
 
@@ -3793,6 +3796,12 @@ def main(argv=None):
     p.add_argument("--shm", type=int)
     p.add_argument("--disk", type=int)
     p.add_argument("--autostart", choices=["on", "off"])
+    p.add_argument("--alpha-av", choices=["on", "off"],
+                   help="Alpha: camera and microphone passthrough (recreates the desktop)")
+
+    p = sub.add_parser("image-updates", help="keep desktops on the newest Selkies image (forge layer re-applied)")
+    p.add_argument("--check", action="store_true", help="pull newer images now and move what may move")
+    p.add_argument("--auto", choices=["on", "off"], help="turn the automatic updates on or off")
 
     p = sub.add_parser("events", help="the event journal (crashes, heals, repairs, launches)")
     p.add_argument("--name")
@@ -4001,7 +4010,22 @@ def main(argv=None):
     if a.cmd == "retune":
         try:
             auto = None if a.autostart is None else (a.autostart == "on")
-            print(json.dumps(reconfigure(a.name, a.memory, a.cpus, a.shm, a.disk, auto)))
+            av = None if a.alpha_av is None else (a.alpha_av == "on")
+            print(json.dumps(reconfigure(a.name, a.memory, a.cpus, a.shm, a.disk, auto, alpha_av=av)))
+            return 0
+        except Exception as ex:
+            print(json.dumps({"error": str(ex)}))
+            return 1
+    if a.cmd == "image-updates":
+        from . import image_updates
+        try:
+            if a.auto:
+                image_updates.set_enabled(a.auto == "on")
+            if a.check:
+                res = image_updates.check_now()
+                print(json.dumps(res))
+            else:
+                print(json.dumps(image_updates.report()))
             return 0
         except Exception as ex:
             print(json.dumps({"error": str(ex)}))
@@ -5333,6 +5357,231 @@ def image_id(image):
     rc, out, _ = run(["docker", "image", "inspect", "-f", "{{.Id}}", image], timeout=30)
     return out.strip() if rc == 0 else ""
 __FORGE_FILE_FORGE_HOST_PY__
+  cat > "$FORGE_APP/forge/image_updates.py" <<'__FORGE_FILE_FORGE_IMAGE_UPDATES_PY__'
+"""
+Selkies Forge engine - desktop image auto-update
+
+Keeps every desktop on the newest Selkies image of its kind, with the forge
+layer (screen guard, Cam & Mic passthrough, first-run fixes) put back on top.
+
+Every few hours (FORGE_IMAGE_UPDATE_EVERY, default 6 h) the images that the
+forge's desktops run on are pulled again; a pull only fetches what changed.
+A desktop is "behind" when it does not run the layer tag the newest base plus
+this forge's layer would give, so a new forge layer moves desktops along too.
+
+A desktop behind is recreated on the new image (lifecycle "refresh": same
+ports, environment, /config volume, alpha features, tunnel; files survive):
+  * stopped desktops at once, and they stay stopped;
+  * running ones only once nobody has watched them for
+    FORGE_IMAGE_UPDATE_IDLE seconds (default 30 min), so nobody is cut off;
+  * never while a job (launch, repair) holds the desktop's lock.
+Pulled desktop images only: a built recipe updates when it is rebuilt, and
+Kasm desktops are not Selkies. Turn it off in the web UI or with
+FORGE_IMAGE_AUTO_UPDATE=0.
+"""
+
+import os
+import threading
+import time
+
+from . import catalog, events, layer
+from .host import host_info, image_id, image_present
+from .images import do_pull, layer_repo
+from .jobs import Job, job_put
+from .paths import STATE
+from .scheduler import slot
+from .util import jload, jsave, run
+
+STATE_JSON = os.path.join(STATE, "image-updates.json")
+EVERY = int(os.environ.get("FORGE_IMAGE_UPDATE_EVERY") or 6 * 3600)
+IDLE_S = int(os.environ.get("FORGE_IMAGE_UPDATE_IDLE") or 1800)
+APPLY_EVERY = 300
+_lock = threading.Lock()
+
+
+def enabled():
+    if os.environ.get("FORGE_IMAGE_AUTO_UPDATE", "1") == "0":
+        return False
+    return jload(STATE_JSON, {}).get("auto", True) is not False
+
+
+def set_enabled(on):
+    with _lock:
+        st = jload(STATE_JSON, {})
+        st["auto"] = bool(on)
+        jsave(STATE_JSON, st)
+    return report()
+
+
+def _updatable(inst):
+    """The catalog entry of a desktop this can update, or None."""
+    entry = catalog.BY_ID.get((inst.get("entry") or {}).get("id") or "")
+    if not entry or entry.get("kind") != "pull" or entry.get("profile") == "kasm":
+        return None
+    return entry
+
+
+def wanted_image(entry):
+    """The layer tag a desktop of `entry` should run, or None while its base is missing."""
+    base = entry["image"]
+    bid = image_id(base)
+    if not bid:
+        return None
+    return "%s:%s" % (layer_repo(entry), layer.digest(bid, None))
+
+
+def behind(instances=None):
+    """[(instance, entry, wanted tag)] for every desktop not on the newest image + layer."""
+    from .registry import docker_instances
+    out = []
+    for inst in (docker_instances() if instances is None else instances):
+        entry = _updatable(inst)
+        if not entry:
+            continue
+        want = wanted_image(entry)
+        if want and inst.get("image") != want:
+            out.append((inst, entry, want))
+    return out
+
+
+def pull_latest(job=None, instances=None):
+    """Pull the base image of every kind of desktop in use. {image: changed?}."""
+    from .registry import docker_instances
+    insts = docker_instances() if instances is None else instances
+    images = sorted({e["image"] for e in (_updatable(i) for i in insts) if e and image_present(e["image"])})
+    job = job or Job("image-update", None, "Desktop image update")
+    arch = host_info().get("arch")
+    changed = {}
+    for img in images:
+        before = image_id(img)
+        try:
+            with slot("pull", job):
+                job.log("pull     : %s" % img)
+                do_pull(img, arch, job)
+        except Exception as ex:
+            job.log("pull failed for %s: %s" % (img, str(ex)[:300]), "err")
+            changed[img] = False
+            continue
+        after = image_id(img)
+        changed[img] = bool(after and after != before)
+        if changed[img] and before:
+            with _lock:
+                st = jload(STATE_JSON, {})
+                st["old_ids"] = sorted(set(st.get("old_ids") or []) | {before})
+                jsave(STATE_JSON, st)
+        if changed[img]:
+            events.record("forge", "image-updated", "%s has a newer version" % img)
+            job.log("newer    : %s" % img)
+        else:
+            job.log("current  : %s" % img)
+    return changed
+
+
+def apply(now=None, instances=None, idle_s=IDLE_S):
+    """Move every desktop that may be moved onto the newest image + layer. Returns what happened."""
+    from .lifecycle import reconfigure
+    from .watchdog import session_health
+    done, waiting, failed, moved_to = [], [], [], {}
+    for inst, entry, want in behind(instances):
+        name = inst["name"]
+        if inst.get("running"):
+            h = session_health(name) or {}
+            if h.get("viewers") or h.get("idle_s") is None or int(h.get("idle_s") or 0) < idle_s:
+                waiting.append(name)
+                continue
+        try:
+            reconfigure(name, refresh=True)
+            events.record(name, "image-refreshed", "moved to %s" % want)
+            done.append(name)
+            moved_to[layer_repo(entry)] = want
+        except Exception as ex:
+            failed.append({"name": name, "error": str(ex)[:300]})
+    if done:
+        _tidy_old_bases(moved_to)
+    with _lock:
+        st = jload(STATE_JSON, {})
+        st.update(applied_at=time.time(), waiting=waiting,
+                  last_moved=done or st.get("last_moved") or [], failed=failed)
+        jsave(STATE_JSON, st)
+    return {"moved": done, "waiting": waiting, "failed": failed}
+
+
+def _tidy_old_bases(moved_to=None):
+    """Remove the old layers and the base images this replaced, once nothing runs on them
+    (docker refuses to remove an image a container uses)."""
+    for repo, want in (moved_to or {}).items():
+        rc, out, _ = run(["docker", "images", repo, "--format", "{{.Repository}}:{{.Tag}}"], timeout=30)
+        for tag in out.split():
+            if tag != want:
+                run(["docker", "rmi", tag], timeout=120)
+    with _lock:
+        st = jload(STATE_JSON, {})
+        left = []
+        for iid in st.get("old_ids") or []:
+            rc, _out, err = run(["docker", "rmi", iid], timeout=120)
+            if rc != 0 and "no such image" not in (err or "").lower():
+                left.append(iid)
+        st["old_ids"] = left
+        jsave(STATE_JSON, st)
+
+
+def check_now(job=None):
+    """Pull, then move whatever may move now; the rest follows when idle."""
+    job = job or Job("image-update", None, "Desktop image update")
+    try:
+        job.set_phase("fetch", "Checking for newer desktop images", 0.05)
+        changed = pull_latest(job)
+        job.set_phase("apply", "Moving desktops onto the new images", 0.85)
+        res = apply()
+        with _lock:
+            st = jload(STATE_JSON, {})
+            st.update(checked_at=time.time(), changed=[k for k, v in changed.items() if v],
+                      error=None)
+            jsave(STATE_JSON, st)
+        res["changed"] = changed
+        job.finish(res)
+        return res
+    except Exception as ex:
+        with _lock:
+            st = jload(STATE_JSON, {})
+            st.update(checked_at=time.time(), error=str(ex)[:300])
+            jsave(STATE_JSON, st)
+        job.fail(str(ex)[:500])
+        raise
+
+
+def report():
+    st = jload(STATE_JSON, {})
+    try:
+        pending = [i["name"] for i, _e, _w in behind()]
+    except Exception:
+        pending = []
+    return {"auto": enabled(), "every_s": EVERY, "idle_s": IDLE_S,
+            "checked_at": st.get("checked_at"), "applied_at": st.get("applied_at"),
+            "changed": st.get("changed") or [], "pending": pending,
+            "waiting": st.get("waiting") or [], "failed": st.get("failed") or [],
+            "error": st.get("error")}
+
+
+def _loop():
+    time.sleep(120)
+    last_check = float(jload(STATE_JSON, {}).get("checked_at") or 0)
+    while True:
+        try:
+            if enabled():
+                if time.time() - last_check >= EVERY:
+                    last_check = time.time()
+                    check_now(job_put(Job("image-update", None, "Desktop image update")))
+                else:
+                    apply()
+        except Exception:
+            pass
+        time.sleep(APPLY_EVERY)
+
+
+def start():
+    threading.Thread(target=_loop, daemon=True, name="image-updates").start()
+__FORGE_FILE_FORGE_IMAGE_UPDATES_PY__
   cat > "$FORGE_APP/forge/images.py" <<'__FORGE_FILE_FORGE_IMAGES_PY__'
 """
 Selkies Forge engine - images
@@ -7251,6 +7500,17 @@ window_manager=openbox
 LQEOF
 fi
 
+# --- Alpha: Cam & Mic passthrough. forge-av.js shows its side-panel section
+# only where this flag says the forge turned the feature on for this desktop.
+for d in /usr/share/selkies/*/ /lsiopy/lib/python3*/site-packages/selkies/selkies_web/; do
+  [ -f "$d/forge-av.js" ] || continue
+  if [ "${FORGE_ALPHA_AV:-0}" = 1 ]; then
+    printf '{"on":true}\n' > "$d/forge-av.json" && chmod 644 "$d/forge-av.json"
+  else
+    rm -f "$d/forge-av.json"
+  fi
+done
+
 # Everything above was written as root; hand it all to the desktop user
 # (a root-owned ~/.local broke xmonad and gnome-session's migrations).
 chown -R abc:abc "$H/.config" "$H/.local" "$H/.e" "$H/.i3" 2>/dev/null || true
@@ -7820,6 +8080,344 @@ SCREEN_GUARD = r"""/* Selkies Forge screen guard: see forge/layer.py. */
 """
 
 
+# Alpha: Cam & Mic passthrough. Selkies 2 already carries the viewer's camera
+# and microphone into the desktop (a V4L2 device served through its interposer,
+# and the SelkiesVirtualMic PulseAudio source); runner.alpha_av_env turns both
+# uplinks on in "demand" mode so apps always see a webcam and a mic. This script
+# adds the side-panel section that decides, per viewer, whether their real
+# devices pass through (Off / When an app uses it / Always on), which ones, with
+# a preview and a level meter. It gates Selkies' own getUserMedia calls and
+# drives its toggles with the same pipelineControl messages its buttons send.
+# It only acts where the seed wrote forge-av.json (FORGE_ALPHA_AV=1).
+AV_PASSTHROUGH = r"""/* Selkies Forge: Alpha - Cam & Mic passthrough. See forge/layer.py.
+   Selkies 2 already carries a camera and microphone uplink into the desktop (a V4L2 device through its
+   interposer, and the SelkiesVirtualMic source). This adds a side-panel section to choose, per device:
+   Off, "When an app uses it" (Selkies' capture-on-demand) or "Always on", which camera/mic to send, and
+   shows a preview and a level meter. It only acts where the forge turned the feature on (forge-av.json). */
+(function () {
+  "use strict";
+  if (window.__forgeAV) return;
+  window.__forgeAV = true;
+  var md = navigator.mediaDevices;
+  /* Browsers only offer the camera and mic on secure pages (https, or localhost): elsewhere the section
+     still shows, saying so, and Selkies is left alone. */
+  var capable = !!(md && md.getUserMedia);
+
+  var PFX = (location.origin + location.pathname).replace(/[^a-zA-Z0-9._-]/g, "_") + "_forge_av_";
+  function get(k, d) { try { var v = localStorage.getItem(PFX + k); return v === null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem(PFX + k, v); } catch (e) {} }
+
+  var DEV = { webcam: "camera", microphone: "microphone" };
+  var S = {
+    on: null,
+    mode: { webcam: get("cam", "off"), microphone: get("mic", "off") },
+    dev: { webcam: get("camDev", ""), microphone: get("micDev", "") },
+    open: get("open", "1") === "1",
+    sending: { webcam: false, microphone: false },
+    track: { webcam: null, microphone: null },
+    blocked: { webcam: false, microphone: false },
+    err: { webcam: "", microphone: "" },
+    kicks: { webcam: 0, microphone: 0 },
+    lastKick: { webcam: 0, microphone: 0 },
+    pending: { webcam: false, microphone: false },
+    connected: false,
+    devices: { webcam: [], microphone: [] }
+  };
+
+  var ready = fetch(new URL("forge-av.json", location.href).href, { cache: "no-store", credentials: "same-origin" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { S.on = !!(j && j.on); }, function () { S.on = false; });
+
+  /* ---- the gate: every capture Selkies makes goes through getUserMedia ---- */
+  var orig = capable ? md.getUserMedia.bind(md) : null;
+  var enumerate = capable && md.enumerateDevices ? md.enumerateDevices.bind(md) : null;
+  function active() { return S.on && !!document.getElementById("forge-av-section"); }
+  function fromDashboard() {
+    var st = ""; try { st = new Error().stack || ""; } catch (e) {}
+    return /\/assets\/index-[^\/\s)]*\.js/.test(st) && !/selkies-core/.test(st);
+  }
+  function denied(what) {
+    try { return new DOMException(what + " passthrough is off (Alpha panel)", "NotAllowedError"); }
+    catch (e) { var x = new Error(what + " passthrough is off"); x.name = "NotAllowedError"; return x; }
+  }
+  function withDevice(v, id) {
+    var o = (v && typeof v === "object") ? Object.assign({}, v) : {};
+    o.deviceId = { exact: id };
+    return o;
+  }
+  if (capable) md.getUserMedia = function (c) {
+    if (fromDashboard()) return orig(c);
+    return ready.then(function () {
+      if (!active()) return orig(c);
+      var want = { webcam: !!(c && c.video), microphone: !!(c && c.audio) };
+      var k;
+      for (k in want) {
+        if (want[k] && S.mode[k] === "off") { S.blocked[k] = true; render(); return Promise.reject(denied(DEV[k])); }
+      }
+      for (k in want) if (want[k]) S.pending[k] = true;
+      var c2 = Object.assign({}, c);
+      if (want.webcam && S.dev.webcam) c2.video = withDevice(c.video, S.dev.webcam);
+      if (want.microphone && S.dev.microphone) c2.audio = withDevice(c.audio, S.dev.microphone);
+      return orig(c2).catch(function (e) {
+        if (c2.video !== c.video || c2.audio !== c.audio) {
+          if (e && (e.name === "OverconstrainedError" || e.name === "NotFoundError" || e.name === "NotReadableError")) return orig(c);
+        }
+        throw e;
+      }).then(function (stream) {
+        for (k in want) if (want[k]) { S.err[k] = ""; S.blocked[k] = false; S.pending[k] = false; }
+        stream.getVideoTracks().forEach(function (t) { S.track.webcam = t; });
+        stream.getAudioTracks().forEach(function (t) { S.track.microphone = t; });
+        listDevices(); render();
+        return stream;
+      }, function (e) {
+        for (k in want) if (want[k]) S.pending[k] = false;
+        for (k in want) if (want[k]) S.err[k] = (e && e.name === "NotAllowedError")
+          ? "Your browser blocked the " + DEV[k] + ". Allow it from the address bar, then pick a mode again."
+          : "Couldn't open the " + DEV[k] + (e && e.message ? ": " + e.message : ".");
+        render();
+        throw e;
+      });
+    });
+  };
+
+  /* Selkies pops an alert() whenever a capture fails. A refusal from this panel is a choice, not an error
+     (with the device Off, an app opening it would otherwise pop "Webcam error: NotAllowedError" each time),
+     so only those alerts are swallowed; the panel shows the state instead. */
+  var nativeAlert = window.alert;
+  if (typeof nativeAlert === "function") window.alert = function (msg) {
+    if (typeof msg === "string" && msg.indexOf("passthrough is off (Alpha panel)") >= 0) return;
+    return nativeAlert.apply(window, arguments);
+  };
+
+  /* ---- talking to Selkies' own client ---- */
+  function control(k, on) { window.postMessage({ type: "pipelineControl", pipeline: k, enabled: !!on }, location.origin); }
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || typeof e.data !== "object") return;
+    var d = e.data;
+    if (d.type !== "sidebarButtonStatusUpdate" && d.type !== "pipelineStatusUpdate") return;
+    if (typeof d.webcam === "boolean") S.sending.webcam = d.webcam;
+    if (typeof d.microphone === "boolean") S.sending.microphone = d.microphone;
+    if (d.type === "sidebarButtonStatusUpdate") S.connected = true;
+    alwaysOn();
+    render();
+  });
+  function live(k) { var t = S.track[k]; return !!(t && t.readyState === "live"); }
+  /* "Always on": ask Selkies to start the device until it is live. Selkies ignores the request until its
+     connection is up (newer clients only post their status when something changes, so there is no reliable
+     "connected" signal to wait for); never while a browser prompt is open, never after an error, at most 40 tries. */
+  function alwaysOn() {
+    if (!active()) return;
+    var now = Date.now();
+    ["webcam", "microphone"].forEach(function (k) {
+      if (S.mode[k] !== "on" || live(k) || S.pending[k] || S.err[k] || S.kicks[k] >= 40) return;
+      if (now - S.lastKick[k] < 3000) return;
+      S.kicks[k]++; S.lastKick[k] = now;
+      control(k, true);
+    });
+  }
+  function setMode(k, m) {
+    var was = S.mode[k];
+    S.mode[k] = m; put(k === "webcam" ? "cam" : "mic", m);
+    S.err[k] = ""; S.kicks[k] = 0; S.lastKick[k] = 0;
+    if (m === "off") { if (live(k) || S.sending[k]) control(k, false); }
+    else if (m === "on") alwaysOn();
+    else if (was === "off" && S.blocked[k]) control(k, true);  /* an app was already asking */
+    render();
+  }
+  function setDevice(k, id) {
+    S.dev[k] = id; put(k === "webcam" ? "camDev" : "micDev", id);
+    if (live(k)) { control(k, false); setTimeout(function () { control(k, true); }, 400); }
+  }
+  function listDevices() {
+    if (!enumerate) return;
+    enumerate().then(function (all) {
+      S.devices.webcam = all.filter(function (d) { return d.kind === "videoinput"; });
+      S.devices.microphone = all.filter(function (d) { return d.kind === "audioinput" && d.deviceId !== "default" && d.deviceId !== "communications"; });
+      fillDevices();
+    }, function () {});
+  }
+  if (capable && md.addEventListener) md.addEventListener("devicechange", listDevices);
+
+  /* ---- the side-panel section ---- */
+  var CSS = "#forge-av-section .fav-title{display:flex;align-items:center;gap:8px;margin:0}" +
+    "#forge-av-section .fav-badge{font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:999px;" +
+    "background:var(--accent-soft,#ec489924);color:var(--accent-text,#f9a8d4);border:1px solid var(--accent-border,#ec489973)}" +
+    "#forge-av-section .fav-note{margin:0 0 12px;font-size:12px;color:var(--text-muted,#aeb9c9)}" +
+    "#forge-av-section select+select{margin-top:2px}" +
+    "#forge-av-section .fav-preview{position:relative;aspect-ratio:16/9;border-radius:var(--radius,8px);overflow:hidden;" +
+    "background:var(--surface-inset,#12161d);border:1px solid var(--border-soft,#2b3441)}" +
+    "#forge-av-section video{width:100%;height:100%;object-fit:cover;display:block}" +
+    "#forge-av-section .fav-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;" +
+    "font-size:12px;color:var(--text-muted,#aeb9c9);text-align:center;padding:8px}" +
+    "#forge-av-section .fav-meter{height:8px;border-radius:999px;background:var(--surface-inset,#12161d);" +
+    "border:1px solid var(--border-soft,#2b3441);overflow:hidden}" +
+    "#forge-av-section .fav-meter i{display:block;height:100%;width:0;background:var(--accent,#ec4899);transition:width .08s}" +
+    "#forge-av-section .fav-state{font-size:12px;color:var(--text-muted,#aeb9c9);display:flex;gap:6px;align-items:flex-start}" +
+    "#forge-av-section .fav-dot{flex:none;width:8px;height:8px;border-radius:50%;margin-top:5px;background:var(--border-strong,#6e7b94)}" +
+    "#forge-av-section .fav-dot.on{background:#34d399;box-shadow:0 0 0 3px #34d39933}" +
+    "#forge-av-section .fav-dot.wait{background:#fbbf24}" +
+    "#forge-av-section .fav-state.err{color:#fca5a5}#forge-av-section .fav-state.err .fav-dot{background:#f87171}";
+  var CHEV_DOWN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+  var CHEV_UP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
+  var MODES = [["off", "Off"], ["auto", "When an app uses it"], ["on", "Always on"]];
+  var el = null, ui = {}, NATIVE_ICON = "";
+
+  function h(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var a in (attrs || {})) {
+      if (a === "text") n.textContent = attrs[a]; else if (a === "html") n.innerHTML = attrs[a]; else n.setAttribute(a, attrs[a]);
+    }
+    (kids || []).forEach(function (k) { if (k) n.appendChild(k); });
+    return n;
+  }
+  function modeSelect(k) {
+    var s = h("select", { id: "forge-av-" + k + "-mode" });
+    MODES.forEach(function (m) { s.appendChild(h("option", { value: m[0], text: m[1] })); });
+    s.value = S.mode[k];
+    s.addEventListener("change", function () { setMode(k, s.value); });
+    return s;
+  }
+  function devSelect(k) {
+    var s = h("select", { id: "forge-av-" + k + "-dev", "aria-label": "Which " + DEV[k] });
+    s.addEventListener("change", function () { setDevice(k, s.value); });
+    return s;
+  }
+  function fillDevices() {
+    ["webcam", "microphone"].forEach(function (k) {
+      var s = ui[k + "Dev"]; if (!s) return;
+      var cur = S.dev[k];
+      s.innerHTML = "";
+      s.appendChild(h("option", { value: "", text: "Browser default " + DEV[k] }));
+      S.devices[k].forEach(function (d, i) {
+        s.appendChild(h("option", { value: d.deviceId, text: d.label || (k === "webcam" ? "Camera " : "Microphone ") + (i + 1) }));
+      });
+      if (cur && !S.devices[k].some(function (d) { return d.deviceId === cur; })) s.appendChild(h("option", { value: cur, text: "Saved " + DEV[k] }));
+      s.value = cur;
+    });
+  }
+  function build() {
+    if (!document.getElementById("forge-av-style")) document.head.appendChild(h("style", { id: "forge-av-style", text: CSS }));
+    ui.icon = h("span", { "class": "section-toggle-icon" });
+    ui.header = h("div", { "class": "sidebar-section-header", role: "button", tabindex: "0", "aria-controls": "forge-av-content" }, [
+      h("h3", { "class": "fav-title" }, [document.createTextNode("Alpha - Cam & Mic passthrough"), h("span", { "class": "fav-badge", text: "ALPHA" })]),
+      ui.icon
+    ]);
+    function toggle() { S.open = !S.open; put("open", S.open ? "1" : "0"); render(); }
+    ui.header.addEventListener("click", toggle);
+    ui.header.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    ui.webcamDev = devSelect("webcam"); ui.microphoneDev = devSelect("microphone");
+    ui.video = h("video", { muted: "", playsinline: "", autoplay: "" }); ui.video.muted = true;
+    ui.videoEmpty = h("div", { "class": "fav-empty" });
+    ui.meter = h("i");
+    ui.webcamState = h("div", { "class": "fav-state" }); ui.microphoneState = h("div", { "class": "fav-state" });
+    ui.webcamMode = modeSelect("webcam"); ui.microphoneMode = modeSelect("microphone");
+    if (!capable) {
+      ui.content = h("div", { "class": "sidebar-section-content", id: "forge-av-content" }, [
+        h("p", { "class": "fav-note", text: "Your browser only shares a camera and microphone with secure pages. Open this desktop through its https link (or on localhost) to pass yours through." })
+      ]);
+      el = h("div", { "class": "sidebar-section", id: "forge-av-section" }, [ui.header, ui.content]);
+      return el;
+    }
+    ui.content = h("div", { "class": "sidebar-section-content", id: "forge-av-content" }, [
+      h("p", { "class": "fav-note", text: "Send your camera and microphone into this desktop. Apps inside always see a webcam and a mic; they get your real ones only when you allow it here." }),
+      h("div", { "class": "dev-setting-item" }, [
+        h("label", { "for": "forge-av-webcam-mode", text: "Camera" }), ui.webcamMode, ui.webcamDev,
+        h("div", { "class": "fav-preview" }, [ui.video, ui.videoEmpty]), ui.webcamState
+      ]),
+      h("div", { "class": "dev-setting-item" }, [
+        h("label", { "for": "forge-av-microphone-mode", text: "Microphone" }), ui.microphoneMode, ui.microphoneDev,
+        h("div", { "class": "fav-meter", title: "Microphone level" }, [ui.meter]), ui.microphoneState
+      ])
+    ]);
+    ui.content.addEventListener("click", function () { if (actx && actx.state === "suspended") actx.resume().catch(function () {}); });
+    el = h("div", { "class": "sidebar-section", id: "forge-av-section" }, [ui.header, ui.content]);
+    fillDevices();
+    return el;
+  }
+  function stateOf(k) {
+    if (S.err[k]) return ["err", S.err[k]];
+    if (live(k)) return ["on", "Sending your " + DEV[k] + " to the desktop"];
+    if (S.mode[k] === "off") return S.blocked[k]
+      ? ["wait", "An app in the desktop wants your " + DEV[k] + ". Pick a mode above to allow it."]
+      : ["", "Off. Apps see a " + (k === "webcam" ? "blank camera" : "silent microphone") + "."];
+    if (S.mode[k] === "on") return ["wait", S.pending[k] ? "Waiting for your browser to allow it…" : "Starting…"];
+    return ["wait", "Ready. Turns on when an app in the desktop opens the " + DEV[k] + "."];
+  }
+  var lastVideo = null;
+  function render() {
+    if (!el) return;
+    el.querySelector(".sidebar-section-header").setAttribute("aria-expanded", S.open ? "true" : "false");
+    if (NATIVE_ICON) { ui.icon.innerHTML = NATIVE_ICON; ui.icon.style.transform = S.open ? "rotate(180deg)" : ""; }
+    else ui.icon.innerHTML = S.open ? CHEV_UP : CHEV_DOWN;
+    ui.content.style.display = S.open ? "" : "none";
+    if (!capable) return;
+    ["webcam", "microphone"].forEach(function (k) {
+      if (ui[k + "Mode"].value !== S.mode[k]) ui[k + "Mode"].value = S.mode[k];
+      var st = stateOf(k), box = ui[k + "State"];
+      box.className = "fav-state" + (st[0] === "err" ? " err" : "");
+      box.innerHTML = "";
+      box.appendChild(h("span", { "class": "fav-dot" + (st[0] === "on" ? " on" : st[0] === "wait" ? " wait" : "") }));
+      box.appendChild(h("span", { text: st[1] }));
+    });
+    var vt = live("webcam") && S.open ? S.track.webcam : null;
+    if (vt !== lastVideo) {
+      lastVideo = vt;
+      ui.video.srcObject = vt ? new MediaStream([vt]) : null;
+      if (vt) ui.video.play().catch(function () {});
+    }
+    ui.videoEmpty.textContent = vt ? "" : (S.mode.webcam === "off" ? "Camera off" : "Not sending yet");
+    ui.videoEmpty.style.display = vt ? "none" : "";
+    meter();
+  }
+
+  /* level meter: only while the section is open and the mic is live */
+  var actx = null, an = null, srcTrack = null, buf = null, raf = 0;
+  function meter() {
+    var t = live("microphone") && S.open ? S.track.microphone : null;
+    if (t === srcTrack) return;
+    srcTrack = t;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (!t) { ui.meter.style.width = "0"; if (actx) { actx.close().catch(function () {}); actx = null; } return; }
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      an = actx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize);
+      actx.createMediaStreamSource(new MediaStream([t])).connect(an);
+    } catch (e) { return; }
+    (function loop() {
+      if (srcTrack !== t) return;
+      if (t.readyState !== "live") { srcTrack = null; ui.meter.style.width = "0"; render(); return; }
+      an.getByteTimeDomainData(buf);
+      var peak = 0; for (var i = 0; i < buf.length; i++) peak = Math.max(peak, Math.abs(buf[i] - 128));
+      ui.meter.style.width = Math.min(100, Math.round(peak / 128 * 160)) + "%";
+      raf = requestAnimationFrame(loop);
+    })();
+  }
+
+  /* keep the section in the sidebar (React may re-render it away) and notice tracks Selkies stopped */
+  var seenEnded = { webcam: null, microphone: null };
+  function tick() {
+    if (S.on !== true) return;
+    var sb = document.querySelector(".sidebar");
+    if (sb && !document.getElementById("forge-av-section")) {
+      var first = sb.querySelector(".sidebar-section");
+      if (first) {
+        var ic = first.querySelector(".section-toggle-icon");
+        /* the panel's own closed-section caret, so ours matches */
+        if (!NATIVE_ICON && ic && first.getAttribute("aria-expanded") !== "true" &&
+            !first.querySelector(".sidebar-section-content")) NATIVE_ICON = ic.innerHTML;
+        first.parentNode.insertBefore(el || build(), first); listDevices(); render(); alwaysOn(); }
+    }
+    ["webcam", "microphone"].forEach(function (k) {
+      var t = S.track[k];
+      if (t && t.readyState === "ended" && seenEnded[k] !== t) { seenEnded[k] = t; render(); }
+    });
+    alwaysOn();
+  }
+  ready.then(function () { if (S.on) { tick(); setInterval(tick, 800); } });
+})();
+"""
+
+
 def files(startwm=None):
     """{path in build context: (content, mode)} for the forge layer."""
     out = {
@@ -7829,6 +8427,7 @@ def files(startwm=None):
         "forge/bwrap": (BWRAP_SHIM, 0o755),
         "forge/wallpaper.jpg": (wallpaper_bytes(), 0o644),
         "forge/screen-guard.js": (SCREEN_GUARD, 0o644),
+        "forge/forge-av.js": (AV_PASSTHROUGH, 0o644),
         "s6/init-forge/type": ("oneshot\n", 0o644),
         "s6/init-forge/up": ("/usr/local/share/forge/seed\n", 0o644),
         "s6/init-forge/dependencies.d/init-config": ("", 0o644),
@@ -7853,12 +8452,15 @@ def dockerfile(base_image, label, entry_id, digest, startwm=False):
         " /etc/s6-overlay/s6-rc.d/svc-forge-agent/run"
         " && if [ -x /usr/bin/bwrap ]; then cp -f /usr/local/share/forge/bwrap /usr/local/bin/bwrap; fi"
         " && chmod 644 /usr/local/share/forge/wallpaper.jpg /usr/local/share/forge/screen-guard.js"
+        " /usr/local/share/forge/forge-av.js"
         # The screen guard goes first in <head> of every Selkies page (the
         # dashboards init-nginx copies to web/ at boot, and the server's own).
         " && for f in /usr/share/selkies/*/index.html /lsiopy/lib/python3*/site-packages/selkies/selkies_web/index.html; do"
         " [ -f \"$f\" ] || continue;"
         " cp -f /usr/local/share/forge/screen-guard.js \"$(dirname \"$f\")/forge-screen.js\";"
         " grep -q forge-screen.js \"$f\" || sed -i 's|<head>|<head><script src=\"forge-screen.js\"></script>|' \"$f\" || true;"
+        " cp -f /usr/local/share/forge/forge-av.js \"$(dirname \"$f\")/forge-av.js\";"
+        " grep -q forge-av.js \"$f\" || sed -i 's|<script src=\"forge-screen.js\"></script>|&<script src=\"forge-av.js\"></script>|' \"$f\" || true;"
         " done"
         " && mkdir -p /etc/s6-overlay/s6-rc.d/user/contents.d /etc/s6-overlay/s6-rc.d/svc-de/dependencies.d"
         " && touch /etc/s6-overlay/s6-rc.d/user/contents.d/init-forge"
@@ -7971,7 +8573,8 @@ from .paths import CPREFIX, KASM_HTTPS, LABEL, SELKIES_HTTP, SELKIES_HTTPS
 from .recipes import build_image_tag
 from .registry import docker_instances
 from .gpu import ENV_KEYS as GPU_ENV_KEYS, mode_from_container as gpu_mode_from_container
-from .runner import FIXED_SCREEN_KEYS, OLD_SCREEN_KEYS, display_for, docker_run_args, parse_display_label
+from .runner import (ALPHA_AV_KEYS, FIXED_SCREEN_KEYS, OLD_SCREEN_KEYS, display_for, docker_run_args,
+                     parse_display_label)
 from .store import reg_delete, reg_load, reg_update
 from .tunnels import tunnel_start, tunnel_stop
 from .util import FileLock, _int_or_none, run, slug
@@ -8020,16 +8623,19 @@ def instance_action(name, action, opts=None):
 
 
 def reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
-                autostart=None, display=None, resolution=None, repair=False):
-    """Change limits or screen mode, or repair; see _reconfigure."""
-    detail = "repair" if repair else ", ".join(
+                autostart=None, display=None, resolution=None, repair=False, alpha_av=None,
+                refresh=False):
+    """Change limits, screen mode or alpha features, repair, or refresh; see _reconfigure."""
+    detail = "repair" if repair else "refresh" if refresh else ", ".join(
         "%s=%s" % (k, v) for k, v in (("memory_mb", memory_mb), ("cpus", cpus), ("shm_mb", shm_mb),
                                       ("disk_mb", disk_mb), ("autostart", autostart),
-                                      ("display", display), ("resolution", resolution))
+                                      ("display", display), ("resolution", resolution),
+                                      ("alpha_av", alpha_av))
         if v not in (None, ""))
-    return _locked(name, "repair" if repair else "retune", detail,
+    kind = "repair" if repair else "refresh" if refresh else "retune"
+    return _locked(name, kind, detail,
                    lambda: _reconfigure(name, memory_mb, cpus, shm_mb, disk_mb, autostart,
-                                        display, resolution, repair))
+                                        display, resolution, repair, alpha_av, refresh))
 
 
 def _instance_action(name, action, opts=None):
@@ -8068,6 +8674,8 @@ def _instance_action(name, action, opts=None):
         return {"ok": True}
     elif action == "repair":
         return _reconfigure(name, repair=True)
+    elif action == "refresh":
+        return _reconfigure(name, refresh=True)
     else:
         raise RuntimeError("unknown action %s" % action)
     if rc != 0:
@@ -8076,13 +8684,18 @@ def _instance_action(name, action, opts=None):
 
 
 def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
-                 autostart=None, display=None, resolution=None, repair=False):
+                 autostart=None, display=None, resolution=None, repair=False, alpha_av=None,
+                 refresh=False):
     """Change an instance's limits, its screen mode, or repair it.
 
     Memory, CPU and auto-start apply live. Docker cannot change /dev/shm, the
     storage budget or the environment of a running container, so those (and
     a repair, which moves it onto the newest forge layer) recreate it on the
     same ports, environment and /config volume: files survive.
+
+    alpha_av turns the Alpha Cam & Mic passthrough on or off (a recreate).
+    refresh recreates it on the newest image and forge layer, as it was,
+    running or not: the desktop image auto-update uses it (image_updates.py).
     """
     if not re.match(r"^[A-Za-z0-9_.-]+$", name or ""):
         raise RuntimeError("bad container name")
@@ -8095,9 +8708,11 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     cur_shm = int((hostcfg.get("ShmSize") or 0) / (1024 * 1024))
     cur_disk = _int_or_none(labels.get("%s.disk" % LABEL))
     want_display, want_res, screen_changes = _screen_plan(labels, display, resolution)
+    cur_av = labels.get("%s.alpha_av" % LABEL) == "on"
+    want_av = cur_av if alpha_av is None else bool(alpha_av)
     need_recreate = ((shm_mb and int(shm_mb) != cur_shm) or
                      (disk_mb and cur_disk and int(disk_mb) != cur_disk) or
-                     repair or screen_changes)
+                     repair or refresh or screen_changes or want_av != cur_av)
 
     if not need_recreate:
         args = ["docker", "update"]
@@ -8151,7 +8766,8 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     opts = {"autostart": (restart != "no") if autostart is None else bool(autostart),
             "gpu": gpu_mode_from_container(labels, hostcfg, "%s.gpu" % LABEL),
             "seccomp_unconfined": "seccomp=unconfined" in (hostcfg.get("SecurityOpt") or []),
-            "heal": labels.get("%s.heal" % LABEL) != "off"}
+            "heal": labels.get("%s.heal" % LABEL) != "off",
+            "alpha_av": want_av}
     if env.get("CUSTOM_USER") and env.get("PASSWORD"):
         opts["username"], opts["password"] = env["CUSTOM_USER"], env["PASSWORD"]
     if env.get("VNC_PW"):
@@ -8159,7 +8775,7 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     if env.get("LC_ALL"):
         opts["locale"] = env["LC_ALL"]
     ours = ("PUID", "PGID", "TZ", "TITLE", "CUSTOM_USER", "PASSWORD", "VNC_PW", "LC_ALL",
-            "MAX_RES") + FIXED_SCREEN_KEYS + OLD_SCREEN_KEYS + GPU_ENV_KEYS
+            "MAX_RES") + FIXED_SCREEN_KEYS + OLD_SCREEN_KEYS + GPU_ENV_KEYS + ALPHA_AV_KEYS
     opts["env"] = ["%s=%s" % (k, v) for k, v in env.items()
                    if k not in ours and "%s=%s" % (k, v) not in image_env]
     opts["display"] = want_display if want_display in ("fit", "fixed") else "auto"
@@ -8171,6 +8787,8 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
         base = entry["image"] if entry["kind"] == "pull" else build_image_tag(entry)
         if image_present(base):
             image = ensure_layer(entry, base)
+        elif refresh:
+            raise RuntimeError("the desktop image %s is gone from this machine" % base)
         elif repair:
             raise RuntimeError("the desktop image %s is gone from this machine; "
                                "forge this desktop again instead" % base)
@@ -8403,7 +9021,7 @@ Layout of an install (FORGE_HOME, default ~/.selkies-forge):
 import os
 import re
 
-VERSION = "2.0.2"
+VERSION = "2.1.0"
 
 # app/forge/paths.py -> app/
 APPDIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -8845,6 +9463,7 @@ def docker_instances():
             "disk_cap_mb": _int_or_none(labels.get("%s.disk" % LABEL)),
             "display": labels.get("%s.display" % LABEL) or "",
             "heal": labels.get("%s.heal" % LABEL) != "off",
+            "alpha_av": labels.get("%s.alpha_av" % LABEL) == "on",
             "session": session_health(name) if state.get("Running") else None,
             # minutes unwatched before the watchdog stops it (0: never)
             "idle_stop_min": idle_limit(name, reg),
@@ -8997,6 +9616,23 @@ def encoder_env(image):
     return list(_ENCODERS[image])
 
 
+# Alpha: Cam & Mic passthrough (layer.AV_PASSTHROUGH). Selkies' own camera and
+# microphone uplinks, in "demand" mode: the virtual webcam and SelkiesVirtualMic
+# exist from the start, and a viewer's real devices are only asked for while an
+# app inside uses them (or always, if the viewer picks that in the panel).
+ALPHA_AV_ENV = ("FORGE_ALPHA_AV=1",
+                "SELKIES_MICROPHONE_ENABLED=true", "SELKIES_WEBCAM_ENABLED=true",
+                "SELKIES_MICROPHONE_ON_START=demand", "SELKIES_WEBCAM_ON_START=demand")
+ALPHA_AV_KEYS = tuple(kv.split("=", 1)[0] for kv in ALPHA_AV_ENV)
+
+
+def alpha_av_env(on):
+    out = []
+    for kv in (ALPHA_AV_ENV if on else ()):
+        out += ["-e", kv]
+    return out
+
+
 def docker_run_args(entry, name, ports, plan, opts, image, host):
     prof = entry.get("profile", "selkies")
     args = ["docker", "run", "-d", "--name", name,
@@ -9073,6 +9709,9 @@ def docker_run_args(entry, name, ports, plan, opts, image, host):
         if opts.get("locale"):
             args += ["-e", "LC_ALL=%s" % opts["locale"]]
         args += encoder_env(image)   # H.264 by default (an entry's or launch's own SELKIES_ENCODER still wins)
+        av = bool(opts.get("alpha_av"))
+        args += ["--label", "%s.alpha_av=%s" % (LABEL, "on" if av else "off")]
+        args += alpha_av_env(av)
     # the entry's own defaults first, so an option can override them
     for kv in list(entry.get("env") or []) + list(opts.get("env") or []):
         args += ["-e", kv]
@@ -9278,6 +9917,7 @@ from .paths import (
     STOP_REQUEST_JSON,
     VERSION,
 )
+from . import image_updates
 from .recipes import gen_dockerfile, gen_startwm
 from .registry import docker_instances
 from .smart import TASTE_BLURB, plan_resources, recommend
@@ -9506,6 +10146,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"last_stop": last_stop_report(), "boot": boot_report()})
         if route == "/api/update":
             return self._send(200, update_report())
+        if route == "/api/image-updates":
+            return self._send(200, image_updates.report())
         if route == "/api/doctor":
             return self._send(200, cli_doctor())
         if route == "/api/instances":
@@ -9695,6 +10337,13 @@ class Handler(BaseHTTPRequestHandler):
             act = str(body.get("action") or "")
             job = job_put(Job("addon", aid, "%s: %s" % (name, act)))
             return self._send(200, {"job": _run_job(job, addons.action, aid, act, job=job)})
+        if route == "/api/image-updates":
+            if body.get("auto") is not None:
+                return self._send(200, image_updates.set_enabled(bool(body.get("auto"))))
+            return self._send(200, image_updates.report())
+        if route == "/api/image-updates/check":
+            job = job_put(Job("image-update", None, "Desktop image update"))
+            return self._send(200, {"job": _run_job(job, image_updates.check_now, job)})
         if route == "/api/update/check":
             check_update(install=True)
             return self._send(200, update_report())
@@ -9737,7 +10386,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, reconfigure(
                 m.group(1), body.get("memory_mb"), body.get("cpus"), body.get("shm_mb"),
                 body.get("disk_mb"), body.get("autostart"), body.get("display"),
-                body.get("resolution")))
+                body.get("resolution"), alpha_av=body.get("alpha_av")))
         if route == "/api/autostart-ui":
             srv = jload(SERVER_JSON, {}) or {}
             if body.get("enable"):
@@ -9903,6 +10552,7 @@ def serve(bind="127.0.0.1", port=8787, open_tunnel=False, quiet=False):
         except OSError:
             pass
     threading.Thread(target=_update_loop, daemon=True).start()
+    image_updates.start()
 
     url = "http://%s:%d/" % ("localhost" if loopback else bind, port)
     info = {"pid": os.getpid(), "port": port, "bind": bind, "url": url,
@@ -15026,6 +15676,7 @@ __FORGE_FILE_WEB_APP_CSS__
       refreshJobs();
       setInterval(refreshHost, 15000);
       pollUpdate();
+      pollImgUpd();
       pollLife();
       api("/api/burrow").then(function (b) { S.burrow = b; S.instKey = ""; if (S.view === "manager") renderManager(); }).catch(function () {});
       // deep links: #addons, #addons/<id> (other apps link straight to their card)
@@ -15425,6 +16076,8 @@ __FORGE_FILE_WEB_APP_CSS__
         "an https link anyone can reach; a password is made for you if you didn't set one") +
       toggle("oAuto", false, "Start with Docker",
         "off: it only runs when you start it, not after a reboot") +
+      (kasm ? "" : toggle("oAv", false, "Alpha: Cam & Mic passthrough",
+        "apps in the desktop see a webcam and a mic; viewers choose in the Selkies side panel whether theirs pass through")) +
       '<details class="more"><summary>Advanced</summary>' +
       gpuField("oGpu", "auto") +
       toggle("oSeccomp", false, "Relax seccomp", "only if the desktop refuses to start; Selkies Forge tries this by itself") +
@@ -15576,7 +16229,8 @@ __FORGE_FILE_WEB_APP_CSS__
       tunnel: $("#oTunnel") ? $("#oTunnel").checked : true,
       autostart: $("#oAuto") ? $("#oAuto").checked : false,
       gpu: $("#oGpu") ? $("#oGpu").value : "auto",
-      seccomp_unconfined: $("#oSeccomp") ? $("#oSeccomp").checked : false
+      seccomp_unconfined: $("#oSeccomp") ? $("#oSeccomp").checked : false,
+      alpha_av: $("#oAv") ? $("#oAv").checked : false
     };
     if ($("#oDisplay")) {
       opts.display = $("#oDisplay").value;
@@ -15982,6 +16636,8 @@ __FORGE_FILE_WEB_APP_CSS__
         lchip("Shared", lim.shm_mb ? mb(lim.shm_mb) : "64 MB") +
         lchip("Storage", i.disk_cap_mb ? mb(i.disk_cap_mb) : "\u2014") +
         lchip("Auto-start", i.autostart ? "On" : "Off", i.autostart) +
+        (i.alpha_av ? lchip("Cam & Mic", "Alpha", true) : "") +
+        (imgPending(i.name) ? lchip("Update", "Ready", true) : "") +
         '</div><button class="btn sm" data-tune="' + h(i.name) + '">' + I.tune + "Edit</button>" +
       "</section>" +
       '<section class="mc-actions">' + actions +
@@ -15993,6 +16649,8 @@ __FORGE_FILE_WEB_APP_CSS__
           '<button data-logs="' + h(i.name) + '">' + I.logs + "Container logs</button>" +
           (i.profile === "kasm" ? "" : '<button data-act="repair" title="Recreate it on the newest layer; files are kept">' +
             I.restart + "Repair</button>") +
+          (imgPending(i.name) ? '<button data-act="refresh" title="Move it to the newest Selkies image now; files are kept">' +
+            I.upd + "Update now</button>" : "") +
           '<button data-tune="' + h(i.name) + '">' + I.tune + "Edit limits</button>" +
           '<button data-act="idle" title="Stop it when nobody has it open">' + I.stop + "Stop when idle\u2026</button>" +
           "<hr>" +
@@ -16243,6 +16901,10 @@ __FORGE_FILE_WEB_APP_CSS__
       return ask({ title: "Repair " + name + "?", text: "It\u2019s recreated on the newest Selkies Forge layer (first-run fixes, screen agent, crash supervisor). Your files in /config are kept; it restarts.", ok: "Repair" })
         .then(function (a) { if (a) runAction(name, act, {}); });
     }
+    if (act === "refresh") {
+      return ask({ title: "Update " + name + " now?", text: "It\u2019s recreated on the newest Selkies image with the forge layer on top. Your files in /config and its settings are kept; anyone using it is disconnected for about half a minute.", ok: "Update now" })
+        .then(function (a) { if (a) runAction(name, act, {}); });
+    }
     if (act === "tunnel") {
       var inst = S.instances.filter(function (x) { return x.name === name; })[0];
       if (inst && !inst.auth) {
@@ -16352,7 +17014,7 @@ __FORGE_FILE_WEB_APP_CSS__
     var L = i.limits || {};
     var cur = {
       mem: L.memory_mb || 1024, cpu: L.cpus || 1, shm: L.shm_mb || 256,
-      disk: i.disk_cap_mb || 10240, auto: !!i.autostart,
+      disk: i.disk_cap_mb || 10240, auto: !!i.autostart, av: !!i.alpha_av,
       display: (i.display || "").indexOf("fixed") === 0 ? "fixed" : (i.display === "fit" ? "fit" : "auto"),
       res: (i.display || "").indexOf("fixed:") === 0 ? i.display.slice(6) : ""
     };
@@ -16368,6 +17030,8 @@ __FORGE_FILE_WEB_APP_CSS__
       slider("tDisk", "Storage", 5120, maxDisk, 1024, cur.disk, mb,
         S.host.quota_support ? "restarts it" : "restarts it \u00b7 tracked budget") +
       toggle("tAuto", cur.auto, "Start with Docker", "on: comes back after a reboot. off: only when you start it") +
+      (i.profile === "kasm" ? "" : toggle("tAv", cur.av, "Alpha: Cam & Mic passthrough",
+        "apps see a webcam and a mic; viewers pick in the Selkies side panel (\u201cAlpha - Cam & Mic passthrough\u201d) whether theirs pass through \u00b7 restarts it")) +
       (i.profile === "kasm" ? "" : screenField("t", (catEntry(i.entry_id) || {}).display || "fit",
         cur.display, cur.res || "1920x1080")) +
       '<div class="row" style="margin-top:16px"><span class="sub" id="tNote" style="margin:0;flex:1"></span>' +
@@ -16379,6 +17043,7 @@ __FORGE_FILE_WEB_APP_CSS__
       return {
         mem: Number($("#tMem").value), cpu: Number($("#tCpu").value),
         shm: Number($("#tShm").value), disk: Number($("#tDisk").value), auto: $("#tAuto").checked,
+        av: $("#tAv") ? $("#tAv").checked : cur.av,
         display: $("#tDisplay") ? $("#tDisplay").value : cur.display,
         res: $("#tRes") ? $("#tRes").value : cur.res
       };
@@ -16386,7 +17051,7 @@ __FORGE_FILE_WEB_APP_CSS__
     function note() {
       var c = changed();
       var screen = c.display !== cur.display || (c.display === "fixed" && c.res !== cur.res);
-      var restart = c.shm !== cur.shm || c.disk !== cur.disk || screen;
+      var restart = c.shm !== cur.shm || c.disk !== cur.disk || screen || c.av !== cur.av;
       var any = restart || c.mem !== cur.mem || c.cpu !== cur.cpu || c.auto !== cur.auto;
       $("#tNote").textContent = !any ? "Nothing changed yet." :
         restart ? "This restarts the desktop to apply (about half a minute). Files are kept." :
@@ -16412,13 +17077,14 @@ __FORGE_FILE_WEB_APP_CSS__
       if (c.shm !== cur.shm) body.shm_mb = c.shm;
       if (c.disk !== cur.disk) body.disk_mb = c.disk;
       if (c.auto !== cur.auto) body.autostart = c.auto;
+      if (c.av !== cur.av) body.alpha_av = c.av;
       if (c.display !== cur.display || (c.display === "fixed" && c.res !== cur.res)) {
         body.display = c.display;
         body.resolution = c.res;
       }
       var btn = $("#tApply");
       btn.disabled = true;
-      var rec = body.shm_mb || body.disk_mb || body.display;
+      var rec = body.shm_mb || body.disk_mb || body.display || body.alpha_av !== undefined;
       btn.textContent = rec ? "Recreating\u2026" : "Applying\u2026";
       if (S.drawerName === name && rec) closeDrawer();
       api("/api/instance/" + encodeURIComponent(name) + "/retune", { body: body })
@@ -16607,6 +17273,7 @@ __FORGE_FILE_WEB_APP_CSS__
   /* ---------------------------------------------------------------- host */
   function renderHost() {
     renderHostLife();
+    renderImgUpd();
     renderSpace();
     api("/api/doctor").then(function (d) {
       var hst = d.host;
@@ -16735,6 +17402,51 @@ __FORGE_FILE_WEB_APP_CSS__
         ev.target.checked = !on;
       }).then(function () { ev.target.disabled = false; });
     };
+  }
+
+  /* ------------------------------------------------- desktop image updates */
+  function imgPending(name) { return !!(S.imgUpd && (S.imgUpd.pending || []).indexOf(name) >= 0); }
+
+  function pollImgUpd() {
+    api("/api/image-updates").then(function (r) {
+      var before = JSON.stringify((S.imgUpd || {}).pending || []);
+      S.imgUpd = r;
+      if (JSON.stringify(r.pending || []) !== before) { S.instKey = ""; refreshInstances(); }
+    }).catch(function () {}).then(function () { setTimeout(pollImgUpd, 60000); });
+  }
+
+  function renderImgUpd() {
+    var el = $("#hostImg");
+    if (!el) return;
+    api("/api/image-updates").then(function (r) {
+      S.imgUpd = r;
+      var when = function (t) { return t ? new Date(t * 1000).toLocaleString() : "not yet"; };
+      el.innerHTML = toggle("imgAuto", !!r.auto, "Keep desktops on the newest Selkies",
+          "every " + Math.round(r.every_s / 3600) + " h it pulls newer images and puts the forge layer back on top " +
+          "(Cam & Mic passthrough and every fix included). Stopped desktops move at once; running ones once nobody has " +
+          "watched them for " + Math.round(r.idle_s / 60) + " min. Files are kept.") +
+        '<dl class="kv" style="margin-top:12px"><dt>Last check</dt><dd>' + h(when(r.checked_at)) +
+        (r.error ? ' <span class="muted">' + h(r.error) + "</span>" : "") + "</dd>" +
+        "<dt>Waiting to move</dt><dd>" + ((r.pending || []).length ? h(r.pending.join(", ")) +
+          ' <span class="muted">' + ((r.waiting || []).length ? "in use right now" : "on the next pass") + "</span>" : "none, all current") + "</dd>" +
+        ((r.failed || []).length ? "<dt>Failed</dt><dd>" + h(r.failed.map(function (f) { return f.name + ": " + f.error; }).join("; ")) + "</dd>" : "") +
+        "</dl>" +
+        '<div class="row" style="margin-top:12px"><button class="btn sm" id="imgCheck" type="button">' + I.upd + "Check now</button></div>";
+      $("#imgAuto").onchange = function (ev) {
+        var on = ev.target.checked;
+        ev.target.disabled = true;
+        api("/api/image-updates", { body: { auto: on } }).then(function () {
+          toast(on ? "Desktops stay up to date" : "Desktop image updates off", "", "ok");
+        }).catch(function (e) { toast("Could not change that", e.message, "bad"); ev.target.checked = !on; })
+          .then(function () { ev.target.disabled = false; });
+      };
+      $("#imgCheck").onclick = function () {
+        this.disabled = true;
+        api("/api/image-updates/check", { body: {} }).then(function () {
+          toast("Checking for newer desktop images", "progress shows under Jobs", "ok");
+        }).catch(function (e) { toast("Check failed", e.message, "bad"); });
+      };
+    }).catch(function (x) { el.innerHTML = '<div class="warnbox bad">' + h(x.message) + "</div>"; });
   }
 
   /* ------------------------------------------------------------- updates */
@@ -17321,6 +18033,7 @@ __FORGE_FILE_WEB_BRANDS_JS__
         <div class="panel"><h3>Checks</h3><div class="checks" id="hostChecks"><div class="skel" style="height:260px"></div></div></div>
         <div class="panel"><h3>Facts</h3><div id="hostFacts"></div></div>
         <div class="panel"><h3>Web UI</h3><div id="hostLife"></div></div>
+        <div class="panel"><h3>Desktop updates</h3><div id="hostImg"></div></div>
         <div class="panel"><h3>Disk used</h3><div id="hostSpace"><div class="skel" style="height:80px"></div></div></div>
       </div>
     </section>
@@ -19124,7 +19837,7 @@ FORGE_AS_CLI=1
 
 set -uo pipefail
 
-FORGE_VERSION="2.0.2"
+FORGE_VERSION="2.1.0"
 FORGE_HOME="${FORGE_HOME:-$HOME/.selkies-forge}"
 FORGE_APP="$FORGE_HOME/app"
 FORGE_STATE="$FORGE_HOME/state"

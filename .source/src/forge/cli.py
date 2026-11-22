@@ -59,7 +59,7 @@ def cli_launch_stream(args):
             "gpu": args.gpu, "gpu_device": args.gpu_device, "seccomp_unconfined": args.seccomp,
             "display": args.display, "resolution": args.resolution,
             "health_timeout": args.timeout, "force": args.force,
-            "dry_run": args.dry_run}
+            "dry_run": args.dry_run, "alpha_av": args.alpha_av}
     if args.idle_stop is not None:
         opts["idle_stop"] = args.idle_stop
     if args.user and args.password:
@@ -326,6 +326,8 @@ def main(argv=None):
     p.add_argument("--timeout", type=int, default=300)
     p.add_argument("--autostart", action="store_true",
                    help="start this desktop again whenever Docker starts")
+    p.add_argument("--alpha-av", action="store_true",
+                   help="Alpha: pass the viewer's camera and microphone through to the desktop")
     p.add_argument("--force", action="store_true",
                    help="start even if the machine looks short of memory")
     p.add_argument("--display", default="auto", choices=["auto", "fit", "fixed"],
@@ -365,7 +367,7 @@ def main(argv=None):
     p = sub.add_parser("do")
     p.add_argument("name")
     p.add_argument("action", choices=["start", "stop", "restart", "remove",
-                                      "tunnel", "untunnel", "repair"])
+                                      "tunnel", "untunnel", "repair", "refresh"])
     p.add_argument("--purge", action="store_true")
     p.add_argument("--subdomain")
 
@@ -376,6 +378,12 @@ def main(argv=None):
     p.add_argument("--shm", type=int)
     p.add_argument("--disk", type=int)
     p.add_argument("--autostart", choices=["on", "off"])
+    p.add_argument("--alpha-av", choices=["on", "off"],
+                   help="Alpha: camera and microphone passthrough (recreates the desktop)")
+
+    p = sub.add_parser("image-updates", help="keep desktops on the newest Selkies image (forge layer re-applied)")
+    p.add_argument("--check", action="store_true", help="pull newer images now and move what may move")
+    p.add_argument("--auto", choices=["on", "off"], help="turn the automatic updates on or off")
 
     p = sub.add_parser("events", help="the event journal (crashes, heals, repairs, launches)")
     p.add_argument("--name")
@@ -584,7 +592,22 @@ def main(argv=None):
     if a.cmd == "retune":
         try:
             auto = None if a.autostart is None else (a.autostart == "on")
-            print(json.dumps(reconfigure(a.name, a.memory, a.cpus, a.shm, a.disk, auto)))
+            av = None if a.alpha_av is None else (a.alpha_av == "on")
+            print(json.dumps(reconfigure(a.name, a.memory, a.cpus, a.shm, a.disk, auto, alpha_av=av)))
+            return 0
+        except Exception as ex:
+            print(json.dumps({"error": str(ex)}))
+            return 1
+    if a.cmd == "image-updates":
+        from . import image_updates
+        try:
+            if a.auto:
+                image_updates.set_enabled(a.auto == "on")
+            if a.check:
+                res = image_updates.check_now()
+                print(json.dumps(res))
+            else:
+                print(json.dumps(image_updates.report()))
             return 0
         except Exception as ex:
             print(json.dumps({"error": str(ex)}))

@@ -16,6 +16,7 @@ Everything about Selkies Forge, from your first desktop to rebuilding `docker.sh
 | [Addons](addons.md) | Apps that install beside the forge: using them, and writing your own (the full format, with an example) |
 | [The catalog](catalog.md) | All 153 desktops: ready-made, built, curated; RAM, download, screen mode, architectures |
 | [Running it day to day](operations.md) | Start on boot, how it last stopped, restoring desktops, updates, disk space, uninstalling |
+| [Cam & Mic passthrough (alpha), image updates](alpha-cam-mic.md) | Pass your webcam and microphone into a desktop; desktops that keep themselves on the newest Selkies |
 | [GPU Smart Passthrough](gpu.md) | How desktops get your GPU: detection, the in-image check, what is passed, fallbacks, NVIDIA |
 | [Configuration](configuration.md) | Every environment variable and option, with defaults |
 | [Security](security.md) | What listens where, what it connects to, sign-in, tunnels |

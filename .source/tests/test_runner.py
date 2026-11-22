@@ -87,6 +87,18 @@ class RunArgsTest(unittest.TestCase):
         a, _ = self.args("noble-xfce", {}, dict(support.FAKE_HOST, quota_support=True))
         self.assertIn("size=10240M", a)
 
+    def test_alpha_av_is_opt_in(self):
+        a, _ = self.args("noble-xfce", {})
+        self.assertEqual(labels_of(a)["io.selkiesforge.alpha_av"], "off")
+        self.assertNotIn("FORGE_ALPHA_AV", env_of(a))
+        a, _ = self.args("noble-xfce", {"alpha_av": True})
+        env = env_of(a)
+        self.assertEqual(labels_of(a)["io.selkiesforge.alpha_av"], "on")
+        self.assertEqual(env["FORGE_ALPHA_AV"], "1")
+        self.assertEqual(env["SELKIES_MICROPHONE_ENABLED"], "true")
+        self.assertEqual(env["SELKIES_WEBCAM_ON_START"], "demand")
+        self.assertEqual(env["SELKIES_MICROPHONE_ON_START"], "demand")
+
     def test_kasm_profile(self):
         kasm = next(x for x in catalog.CATALOG if x["profile"] == "kasm")
         a, _ = runner.docker_run_args(kasm, "forge-k", [31001], self.plan, {"password": "pw"},

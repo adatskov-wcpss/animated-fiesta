@@ -68,8 +68,11 @@ A job's `done` result has `name`, `local_url`, `https_url`, `tunnel`, `credentia
 |---|---|
 | `GET /api/instances` | Every forge desktop, with state, ports, limits, links, tunnel, sign-in, screen mode, `session` (from the watchdog: window manager, screen, `viewers`, `idle_s`), `heal`, `idle_stop_min` |
 | `GET /api/stats` | CPU, memory and network per running desktop, with rates and sparklines |
-| `POST /api/instance/<name>/start` | Also `stop`, `restart`, `tunnel` (`{subdomain?}`), `untunnel`, `repair`, `remove` (`{purge: true}` also deletes its `/config` volume) |
-| `POST /api/instance/<name>/retune` | `{memory_mb?, cpus?, shm_mb?, disk_mb?, autostart?, display?, resolution?}` → `{ok, recreated}`. Memory, CPU and auto-start apply live; the rest recreate the desktop. |
+| `POST /api/instance/<name>/start` | Also `stop`, `restart`, `tunnel` (`{subdomain?}`), `untunnel`, `repair`, `refresh` (move it to the newest image now), `remove` (`{purge: true}` also deletes its `/config` volume) |
+| `POST /api/instance/<name>/retune` | `{memory_mb?, cpus?, shm_mb?, disk_mb?, autostart?, display?, resolution?, alpha_av?}` → `{ok, recreated}`. Memory, CPU and auto-start apply live; the rest (and `alpha_av`, the [Cam & Mic passthrough](alpha-cam-mic.md)) recreate the desktop. |
+| `GET /api/image-updates` | `{auto, every_s, idle_s, checked_at, applied_at, changed, pending, waiting, failed, error}`: the [desktop image updates](alpha-cam-mic.md#desktop-image-updates) |
+| `POST /api/image-updates` | `{auto: true\|false}` turns them on or off |
+| `POST /api/image-updates/check` | Pull now and move what may move → `{job}` |
 | `GET /api/logs/<name>?tail=N` | `{logs, events}`: the container log and the desktop's recent journal events |
 | `GET /api/events?name=&limit=` | The event journal, newest last |
 | `POST /api/instance/<name>/idle` | `{minutes}`: stop it after that many minutes unwatched (`0` never, `null` the forge default) |
