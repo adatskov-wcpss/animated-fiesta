@@ -1052,14 +1052,31 @@ SCREEN_GUARD = r"""/* Selkies Forge screen guard: see forge/layer.py. */
       ls0.setItem(p0 + "forge_h264", "1");
     }
   } catch (e) { /* storage blocked: Selkies' own default (H.264) applies */ }
-  /* Trackpad mode is for touch-only screens: the stream's cursor is hidden and touches move it like a
-     touchpad. On a device with a mouse or touchpad (a touchscreen Chromebook shows the button too) it leaves
-     the pointer invisible and "dead", and Selkies saves it for good. Switch it off there on every load. */
+  /* Trackpad mode is for touch-only screens: the stream's cursor is hidden (cursor: none !important) and
+     touches move it like a touchpad. On a device with a mouse or touchpad (a touchscreen Chromebook shows the
+     button too) it leaves the pointer invisible and "dead", and Selkies saves it for good. Where there is a
+     fine pointer: a saved one is removed on every load, the button is hidden (a media query, so a tablet that
+     loses its keyboard gets it back), and the message that turns it on is stopped before Selkies sees it
+     (this script runs first, so its listener is the first on window). */
   try {
-    var fine = window.matchMedia && window.matchMedia("(any-pointer: fine)").matches;
+    var fineQ = window.matchMedia ? window.matchMedia("(any-pointer: fine)") : null;
+    var fine = function () { return !!(fineQ && fineQ.matches); };
     var pt = (location.origin + location.pathname).replace(/[^a-zA-Z0-9._-]/g, "_") + "_trackpadMode";
-    if (fine && window.localStorage.getItem(pt) === "true") window.localStorage.removeItem(pt);
-  } catch (e) { /* no storage or matchMedia: nothing saved to undo */ }
+    try { if (fine() && window.localStorage.getItem(pt) === "true") window.localStorage.removeItem(pt); } catch (e) {}
+    if (window.addEventListener) window.addEventListener("message", function (ev) {
+      var d = ev && ev.data;
+      if (d && typeof d === "object" && d.type === "touchinput:trackpad" && fine()) {
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+        try { console.log("Selkies Forge: trackpad mode is for touch-only screens; this device has a pointer."); } catch (e) {}
+      }
+    }, true);
+    if (typeof document !== "undefined" && document.createElement) {
+      var st = document.createElement("style");
+      st.id = "forge-no-trackpad";
+      st.textContent = "@media (any-pointer: fine) { .trackpad-mode-button { display: none !important; } }";
+      (document.head || document.documentElement).appendChild(st);
+    }
+  } catch (e) { /* no storage or matchMedia: nothing to undo */ }
   try {
     var ls = window.localStorage;
     var p = (location.origin + location.pathname).replace(/[^a-zA-Z0-9._-]/g, "_") + "_";
@@ -1455,7 +1472,7 @@ def files(startwm=None):
     return out
 
 
-def dockerfile(base_image, label, entry_id, digest, startwm=False):
+def dockerfile(base_image, label, entry_id, digest, startwm=False, base_id=None):
     lines = [
         "FROM %s" % base_image,
         "COPY forge/ /usr/local/share/forge/",
@@ -1485,6 +1502,8 @@ def dockerfile(base_image, label, entry_id, digest, startwm=False):
         + (" && cp -f /usr/local/share/forge/startwm.sh /defaults/startwm.sh"
            " && chmod 755 /defaults/startwm.sh" if startwm else ""),
         'LABEL %s.layer="%s"' % (label, digest),
+        # which image is underneath: a desktop held on its Selkies version still gets new forge layers on it
+        'LABEL %s.base="%s"' % (label, base_id or ""),
         'LABEL %s.entry="%s"' % (label, entry_id),
     ]
     return "\n".join(lines) + "\n"

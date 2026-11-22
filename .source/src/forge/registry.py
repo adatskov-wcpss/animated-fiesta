@@ -92,6 +92,7 @@ def docker_instances():
             "heal": labels.get("%s.heal" % LABEL) != "off",
             "alpha_av": labels.get("%s.alpha_av" % LABEL) == "on",
             "hold_updates": labels.get("%s.hold_updates" % LABEL) == "on",
+            "base_id": labels.get("%s.base" % LABEL) or None,
             "session": session_health(name) if state.get("Running") else None,
             # minutes unwatched before the watchdog stops it (0: never)
             "idle_stop_min": idle_limit(name, reg),

@@ -110,7 +110,13 @@ def ensure_layer(entry, base_image, job=None):
     if entry.get("profile") == "kasm":
         return base_image
     startwm = gen_startwm(entry) if entry["kind"] == "build" else None
-    dig = layer.digest(image_id(base_image), startwm)
+    if base_image.startswith("sha256:"):
+        # a held desktop's base, known by id: give it a tag, so FROM works with every builder
+        tag0 = "%sheld-%s:%s" % (IPREFIX, slug(entry["id"])[:50], base_image[7:19])
+        run(["docker", "tag", base_image, tag0], timeout=60)
+        base_image = tag0
+    bid = image_id(base_image)
+    dig = layer.digest(bid, startwm)
     tag = "%s:%s" % (layer_repo(entry), dig)
     if image_present(tag):
         if job:
@@ -126,7 +132,7 @@ def ensure_layer(entry, base_image, job=None):
             fh.write(content if isinstance(content, bytes) else content.encode())
         os.chmod(path, mode)
     with open(os.path.join(ctx, "Dockerfile"), "w") as fh:
-        fh.write(layer.dockerfile(base_image, LABEL, entry["id"], dig, startwm=bool(startwm)))
+        fh.write(layer.dockerfile(base_image, LABEL, entry["id"], dig, startwm=bool(startwm), base_id=bid))
     if job:
         job.log("layer    : adding the forge layer (first-run fixes, screen agent%s)"
                 % (", session supervisor" if startwm else ""))

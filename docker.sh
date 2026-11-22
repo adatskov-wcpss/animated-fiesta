@@ -36,7 +36,7 @@
 
 set -uo pipefail
 
-FORGE_VERSION="2.1.2"
+FORGE_VERSION="2.1.3"
 FORGE_HOME="${FORGE_HOME:-$HOME/.selkies-forge}"
 FORGE_APP="$FORGE_HOME/app"
 FORGE_STATE="$FORGE_HOME/state"
@@ -538,19 +538,19 @@ FORGE_SHA_FORGE_EVENTS_PY="3580b5654e071cb6e59f44c90dcfec9f5ea5d53358190e12722bf
 FORGE_SHA_FORGE_GPU_PY="18d779546907e20d334ca27f331d926c33b480b16c560d4ba265b55e0aca4cb3"
 FORGE_SHA_FORGE_HEALTH_PY="ee292cbf761b40ae09b5a7689ff4b5dd6699d5ba6147a7d0dabdbda0ca94788f"
 FORGE_SHA_FORGE_HOST_PY="3cc811b6ed8e8bf76402250d320dd8e0f91315b8ba8f1a1aaeb75184c1382116"
-FORGE_SHA_FORGE_IMAGE_UPDATES_PY="80ee85a5819fe73c265e38a2cccf21a593df203de9267fda2657073d877d9157"
-FORGE_SHA_FORGE_IMAGES_PY="dc8a0d7f70e43494b1d0e99101c233b92691da41e2c03163214021a64d4fb1a5"
+FORGE_SHA_FORGE_IMAGE_UPDATES_PY="1d1436e2040533dd152fc354cfbb5c567b795ce4f633bac6485d56f30f0a1cea"
+FORGE_SHA_FORGE_IMAGES_PY="368eab1ea49ac7e3959bb9ce6eba4c0e17db9ff15ab1a0a0184ef2a655395975"
 FORGE_SHA_FORGE_INFO_PY="2c7e4c6fb531f111288902458f75491629b546de65301c9613dda0fd5eb3564f"
 FORGE_SHA_FORGE_JOBS_PY="a78f564dadd53f11560bea39907245a2332f9c35402bc1ebe92dd364a1214c86"
 FORGE_SHA_FORGE_LAUNCH_PY="c6eabb9c8db7236c12c2ff05fff228430441c92d7bc23d617af83b0031e53c5a"
-FORGE_SHA_FORGE_LAYER_PY="d7af553611da0ecee870bac4a88f127ffa5a6f2b3428e835e003886e59039c9a"
+FORGE_SHA_FORGE_LAYER_PY="3d2e4c480bcdf2cfafac33df53edf4e4afdc1dd15d45b0b76d62429b888cd549"
 FORGE_SHA_FORGE_LEDGER_PY="56dc82d992d89020ddc2e8a2e0df43b8fc9db160c058f6d180188e745ae45fa6"
-FORGE_SHA_FORGE_LIFECYCLE_PY="257410eac768de822d110444308027e680da782bc57752b4e3b1bc6d71ec6694"
+FORGE_SHA_FORGE_LIFECYCLE_PY="a34f9909c09aee268522f3c873a64766d6818fff004aa427a2e7bac606097b33"
 FORGE_SHA_FORGE_NETWORK_PY="6a6ec4483eef8b52ddb634f0f22530f178551704a5b3fe06b85c970be3491a8f"
-FORGE_SHA_FORGE_PATHS_PY="9e91cad46d7318ea8ee74419d59ca180746e1b21a5a99cd965e86bc90bdf052f"
+FORGE_SHA_FORGE_PATHS_PY="cc0ea4b128b556dedd046ed39fac2540a8c03823bc9f1015a70f0a3742924014"
 FORGE_SHA_FORGE_PORTS_PY="b6643ed366d355e7ec4825102296af97de25cfd62bb1532598067703b06a870c"
 FORGE_SHA_FORGE_RECIPES_PY="a39d52d1a2ab541784102aa9ad1c505c3dfce2842b9dd94d999710ca1ce4e40a"
-FORGE_SHA_FORGE_REGISTRY_PY="020b02308e6e0a2b43962a46853fd736c0705b687eb4cb6c4487f9a2119e4c35"
+FORGE_SHA_FORGE_REGISTRY_PY="ab32310be03508818b9d1cc20af33db54bc6d009f8532631e0cd31e50c44215f"
 FORGE_SHA_FORGE_RUNNER_PY="b216bf31652fc1aac3b3e431e422664fea6c2f7857d0e35106a10d0b677092b3"
 FORGE_SHA_FORGE_SCHEDULER_PY="1eecd9e5cc6cce999fa55eb6330710d68ef43b0f6ba711bd9050d93c32025a37"
 FORGE_SHA_FORGE_SERVER_PY="a4285ac96ab4b6503c8f2b7ef4579333b19bc896f3e5bf06c839e0d4e14c2ba0"
@@ -573,8 +573,8 @@ FORGE_SHA_WEB_LOGOS_JS="cda14786865a4c35fc30c8a3fe90d1ac945966219c9003fc081414ea
 FORGE_SHA_WEB_TERM_JS="4562ca565db85e10c43c0ca7c7cf33f3726acb2f5b2b1e92f29d6137f7c99e41"
 FORGE_SHA_DATA_INFO_JSON="e49d544627545e1bd1acedddbd5cc3c4932772499efce9da438bb28af9ff9055"
 FORGE_SHA_DATA_SHOTS_JSON="a35b5ab6f311598ba0bf3c350310f60d6cae734af51bf7bc0a2223aee5cfe880"
-FORGE_SHA_SELKIES_CLI="da3299eb913ccf91a85edf041e7c3ea5b3c41be1b2e5f5aa359fa16e847823d2"
-FORGE_PAYLOAD_SHA="ac1e2962bbf75377b0512feab81215301051f247805b3be5e89a6ac6715a0f53"
+FORGE_SHA_SELKIES_CLI="25ef12b622a342e99d30a0f5de8e417e6595d188ab800f18f2a8600410bfd22b"
+FORGE_PAYLOAD_SHA="3c19b98e7d676f58a5b4e768c32808f9aa270c7c72acbd39106a9687cd6d37d4"
 FORGE_PAYLOAD_FILES="engine.py forge/__init__.py forge/addons.py forge/backups.py forge/burrow.py forge/catalog.py forge/cli.py forge/doctor.py forge/events.py forge/gpu.py forge/health.py forge/host.py forge/image_updates.py forge/images.py forge/info.py forge/jobs.py forge/launch.py forge/layer.py forge/ledger.py forge/lifecycle.py forge/network.py forge/paths.py forge/ports.py forge/recipes.py forge/registry.py forge/runner.py forge/scheduler.py forge/server.py forge/smart.py forge/space.py forge/stats.py forge/store.py forge/terminal.py forge/tunnels.py forge/updates.py forge/util.py forge/watchdog.py forge/webui.py web/addons.js web/app.css web/app.js web/brands.js web/index.html web/logos.js web/term.js data/info.json data/shots.json selkies-cli"
 
 # Writes the engine and UI into $FORGE_APP, but only when they changed.
@@ -5380,6 +5380,8 @@ ports, environment, /config volume, alpha features, tunnel; files survive):
   * running ones only once nobody has watched them for
     FORGE_IMAGE_UPDATE_IDLE seconds (default 30 min), so nobody is cut off;
   * never while a job (launch, repair) holds the desktop's lock.
+A desktop held on its Selkies version (lifecycle hold_updates) keeps its
+base image but still gets a new forge layer on it, so forge fixes reach it.
 Pulled desktop images only: a built recipe updates when it is rebuilt, and
 Kasm desktops are not Selkies. Turn it off in the web UI or with
 FORGE_IMAGE_AUTO_UPDATE=0.
@@ -5436,16 +5438,27 @@ def wanted_image(entry):
 
 
 def behind(instances=None):
-    """[(instance, entry, wanted tag)] for every desktop not on the newest image + layer."""
+    """[(instance, entry, wanted tag, base)] for every desktop not on the image it should run.
+
+    Normally that is the newest base plus this forge's layer (base None). A desktop held on its Selkies
+    version keeps its base (the image its layer says it was built on) and only gets the newest forge layer
+    on it; a held desktop whose layer predates that label is left as it is.
+    """
     from .registry import docker_instances
     out = []
     for inst in (docker_instances() if instances is None else instances):
         entry = _updatable(inst)
-        if not entry or inst.get("hold_updates"):
+        if not entry:
             continue
-        want = wanted_image(entry)
+        if inst.get("hold_updates"):
+            bid = inst.get("base_id")
+            if not bid or not image_present(bid):
+                continue
+            want, base = "%s:%s" % (layer_repo(entry), layer.digest(bid, None)), bid
+        else:
+            want, base = wanted_image(entry), None
         if want and inst.get("image") != want:
-            out.append((inst, entry, want))
+            out.append((inst, entry, want, base))
     return out
 
 
@@ -5487,7 +5500,7 @@ def apply(now=None, instances=None, idle_s=IDLE_S):
     from .lifecycle import reconfigure
     from .watchdog import session_health
     done, waiting, failed, moved_to = [], [], [], {}
-    for inst, entry, want in behind(instances):
+    for inst, entry, want, base in behind(instances):
         name = inst["name"]
         if inst.get("running"):
             h = session_health(name) or {}
@@ -5495,7 +5508,10 @@ def apply(now=None, instances=None, idle_s=IDLE_S):
                 waiting.append(name)
                 continue
         try:
-            reconfigure(name, refresh=True)
+            if base:
+                reconfigure(name, base=base)       # held: newest forge layer on the Selkies it has
+            else:
+                reconfigure(name, refresh=True)
             events.record(name, "image-refreshed", "moved to %s" % want)
             done.append(name)
             moved_to[layer_repo(entry)] = want
@@ -5558,7 +5574,7 @@ def check_now(job=None):
 def report():
     st = jload(STATE_JSON, {})
     try:
-        pending = [i["name"] for i, _e, _w in behind()]
+        pending = [b[0]["name"] for b in behind()]
     except Exception:
         pending = []
     return {"auto": enabled(), "every_s": EVERY, "idle_s": IDLE_S,
@@ -5700,7 +5716,13 @@ def ensure_layer(entry, base_image, job=None):
     if entry.get("profile") == "kasm":
         return base_image
     startwm = gen_startwm(entry) if entry["kind"] == "build" else None
-    dig = layer.digest(image_id(base_image), startwm)
+    if base_image.startswith("sha256:"):
+        # a held desktop's base, known by id: give it a tag, so FROM works with every builder
+        tag0 = "%sheld-%s:%s" % (IPREFIX, slug(entry["id"])[:50], base_image[7:19])
+        run(["docker", "tag", base_image, tag0], timeout=60)
+        base_image = tag0
+    bid = image_id(base_image)
+    dig = layer.digest(bid, startwm)
     tag = "%s:%s" % (layer_repo(entry), dig)
     if image_present(tag):
         if job:
@@ -5716,7 +5738,7 @@ def ensure_layer(entry, base_image, job=None):
             fh.write(content if isinstance(content, bytes) else content.encode())
         os.chmod(path, mode)
     with open(os.path.join(ctx, "Dockerfile"), "w") as fh:
-        fh.write(layer.dockerfile(base_image, LABEL, entry["id"], dig, startwm=bool(startwm)))
+        fh.write(layer.dockerfile(base_image, LABEL, entry["id"], dig, startwm=bool(startwm), base_id=bid))
     if job:
         job.log("layer    : adding the forge layer (first-run fixes, screen agent%s)"
                 % (", session supervisor" if startwm else ""))
@@ -8052,14 +8074,31 @@ SCREEN_GUARD = r"""/* Selkies Forge screen guard: see forge/layer.py. */
       ls0.setItem(p0 + "forge_h264", "1");
     }
   } catch (e) { /* storage blocked: Selkies' own default (H.264) applies */ }
-  /* Trackpad mode is for touch-only screens: the stream's cursor is hidden and touches move it like a
-     touchpad. On a device with a mouse or touchpad (a touchscreen Chromebook shows the button too) it leaves
-     the pointer invisible and "dead", and Selkies saves it for good. Switch it off there on every load. */
+  /* Trackpad mode is for touch-only screens: the stream's cursor is hidden (cursor: none !important) and
+     touches move it like a touchpad. On a device with a mouse or touchpad (a touchscreen Chromebook shows the
+     button too) it leaves the pointer invisible and "dead", and Selkies saves it for good. Where there is a
+     fine pointer: a saved one is removed on every load, the button is hidden (a media query, so a tablet that
+     loses its keyboard gets it back), and the message that turns it on is stopped before Selkies sees it
+     (this script runs first, so its listener is the first on window). */
   try {
-    var fine = window.matchMedia && window.matchMedia("(any-pointer: fine)").matches;
+    var fineQ = window.matchMedia ? window.matchMedia("(any-pointer: fine)") : null;
+    var fine = function () { return !!(fineQ && fineQ.matches); };
     var pt = (location.origin + location.pathname).replace(/[^a-zA-Z0-9._-]/g, "_") + "_trackpadMode";
-    if (fine && window.localStorage.getItem(pt) === "true") window.localStorage.removeItem(pt);
-  } catch (e) { /* no storage or matchMedia: nothing saved to undo */ }
+    try { if (fine() && window.localStorage.getItem(pt) === "true") window.localStorage.removeItem(pt); } catch (e) {}
+    if (window.addEventListener) window.addEventListener("message", function (ev) {
+      var d = ev && ev.data;
+      if (d && typeof d === "object" && d.type === "touchinput:trackpad" && fine()) {
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+        try { console.log("Selkies Forge: trackpad mode is for touch-only screens; this device has a pointer."); } catch (e) {}
+      }
+    }, true);
+    if (typeof document !== "undefined" && document.createElement) {
+      var st = document.createElement("style");
+      st.id = "forge-no-trackpad";
+      st.textContent = "@media (any-pointer: fine) { .trackpad-mode-button { display: none !important; } }";
+      (document.head || document.documentElement).appendChild(st);
+    }
+  } catch (e) { /* no storage or matchMedia: nothing to undo */ }
   try {
     var ls = window.localStorage;
     var p = (location.origin + location.pathname).replace(/[^a-zA-Z0-9._-]/g, "_") + "_";
@@ -8455,7 +8494,7 @@ def files(startwm=None):
     return out
 
 
-def dockerfile(base_image, label, entry_id, digest, startwm=False):
+def dockerfile(base_image, label, entry_id, digest, startwm=False, base_id=None):
     lines = [
         "FROM %s" % base_image,
         "COPY forge/ /usr/local/share/forge/",
@@ -8485,6 +8524,8 @@ def dockerfile(base_image, label, entry_id, digest, startwm=False):
         + (" && cp -f /usr/local/share/forge/startwm.sh /defaults/startwm.sh"
            " && chmod 755 /defaults/startwm.sh" if startwm else ""),
         'LABEL %s.layer="%s"' % (label, digest),
+        # which image is underneath: a desktop held on its Selkies version still gets new forge layers on it
+        'LABEL %s.base="%s"' % (label, base_id or ""),
         'LABEL %s.entry="%s"' % (label, entry_id),
     ]
     return "\n".join(lines) + "\n"
@@ -8580,7 +8621,7 @@ import re
 
 from . import catalog, events, network
 from .health import LaunchProblem, wait_healthy, wait_http, wait_session
-from .host import host_info, image_present
+from .host import host_info, image_id, image_present
 from .images import ensure_layer
 from .paths import CPREFIX, KASM_HTTPS, LABEL, SELKIES_HTTP, SELKIES_HTTPS
 from .recipes import build_image_tag
@@ -8808,9 +8849,11 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     if base:
         if entry.get("profile") == "kasm":
             raise RuntimeError("Kasm desktops have no forge layer to put on another image")
-        if not image_present(base):
+        bid = image_id(base) if image_present(base) else ""
+        if not bid:
             raise RuntimeError("no image %s on this machine" % base)
-        image = ensure_layer(entry, base)
+        # by id: ensure_layer pins it under its own held-… tag, which the layer tidy-up never removes
+        image = ensure_layer(entry, bid)
     elif want_hold:
         pass        # held: stays on the image it runs, forge layer included
     elif repair or entry.get("profile") != "kasm":
@@ -9052,7 +9095,7 @@ Layout of an install (FORGE_HOME, default ~/.selkies-forge):
 import os
 import re
 
-VERSION = "2.1.2"
+VERSION = "2.1.3"
 
 # app/forge/paths.py -> app/
 APPDIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -9496,6 +9539,7 @@ def docker_instances():
             "heal": labels.get("%s.heal" % LABEL) != "off",
             "alpha_av": labels.get("%s.alpha_av" % LABEL) == "on",
             "hold_updates": labels.get("%s.hold_updates" % LABEL) == "on",
+            "base_id": labels.get("%s.base" % LABEL) or None,
             "session": session_health(name) if state.get("Running") else None,
             # minutes unwatched before the watchdog stops it (0: never)
             "idle_stop_min": idle_limit(name, reg),
@@ -19878,7 +19922,7 @@ FORGE_AS_CLI=1
 
 set -uo pipefail
 
-FORGE_VERSION="2.1.2"
+FORGE_VERSION="2.1.3"
 FORGE_HOME="${FORGE_HOME:-$HOME/.selkies-forge}"
 FORGE_APP="$FORGE_HOME/app"
 FORGE_STATE="$FORGE_HOME/state"

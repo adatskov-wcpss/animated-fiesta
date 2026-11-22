@@ -76,6 +76,8 @@ class LayerTest(unittest.TestCase):
         df = layer.dockerfile("base", "io.selkiesforge", "x", "abc")
         self.assertIn("forge-av.js", df)
         self.assertIn("FORGE_ALPHA_AV", layer.SEED)
+        self.assertIn('LABEL io.selkiesforge.base="sha256:b"', layer.dockerfile("base", "io.selkiesforge", "x", "abc",
+                                                                                 base_id="sha256:b"))
 
 
 class ImageUpdatesTest(unittest.TestCase):
@@ -90,7 +92,7 @@ class ImageUpdatesTest(unittest.TestCase):
         health = {"c": {"viewers": 1, "idle_s": 0}, "d": {"viewers": 0, "idle_s": 4000}}
         moved = []
         with mock.patch.object(image_updates, "wanted_image", return_value=want), \
-                mock.patch("forge.lifecycle.reconfigure", side_effect=lambda n, refresh: moved.append(n)), \
+                mock.patch("forge.lifecycle.reconfigure", side_effect=lambda n, **kw: moved.append(n)), \
                 mock.patch("forge.watchdog.session_health", side_effect=lambda n: health.get(n)), \
                 mock.patch.object(image_updates, "_tidy_old_bases"), \
                 mock.patch.object(image_updates, "jload", return_value={}), \
@@ -100,11 +102,26 @@ class ImageUpdatesTest(unittest.TestCase):
         self.assertEqual(moved, ["b", "d"])
         self.assertEqual(r["waiting"], ["c"])
 
-    def test_held_desktops_are_passed_by(self):
-        held = dict(self.inst("h", "x:old", False), hold_updates=True)
-        with mock.patch.object(image_updates, "wanted_image", return_value="x:new"):
-            self.assertEqual(image_updates.behind([held]), [])
-            self.assertEqual(len(image_updates.behind([self.inst("u", "x:old", False)])), 1)
+    def test_held_desktops_keep_their_selkies_but_get_new_forge_layers(self):
+        old_layer = dict(self.inst("h", "x:old", False), hold_updates=True)            # layer predates the base label
+        held = dict(self.inst("k", "x:old", False), hold_updates=True, base_id="sha256:base")
+        with mock.patch.object(image_updates, "wanted_image", return_value="x:new"), \
+                mock.patch.object(image_updates, "image_present", return_value=True), \
+                mock.patch.object(image_updates.layer, "digest", return_value="d1"):
+            self.assertEqual(image_updates.behind([old_layer]), [])
+            b = image_updates.behind([held])
+            self.assertEqual([(x[0]["name"], x[2], x[3]) for x in b],
+                             [("k", "selkies-forge/run-app-chromium:d1", "sha256:base")])
+            self.assertEqual(image_updates.behind([self.inst("u", "x:old", False)])[0][3], None)
+        calls = []
+        with mock.patch.object(image_updates, "behind", return_value=b), \
+                mock.patch("forge.lifecycle.reconfigure", side_effect=lambda n, **kw: calls.append((n, kw))), \
+                mock.patch.object(image_updates, "_tidy_old_bases"), \
+                mock.patch.object(image_updates, "jload", return_value={}), \
+                mock.patch.object(image_updates, "jsave"), \
+                mock.patch.object(image_updates.events, "record"):
+            image_updates.apply(instances=[held])
+        self.assertEqual(calls, [("k", {"base": "sha256:base"})])
 
     def test_built_and_kasm_desktops_are_left_alone(self):
         with mock.patch.object(image_updates, "wanted_image", return_value="x:new"):
@@ -113,3 +130,43 @@ class ImageUpdatesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+GUARD_HARNESS = r"""
+const store = new Map([["http___h__trackpadMode", "true"]]);
+global.localStorage = { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, String(v)),
+                        removeItem: k => store.delete(k) };
+const listeners = [], styles = [];
+global.window = { localStorage: global.localStorage, devicePixelRatio: 1,
+                  matchMedia: q => ({ matches: q === "(any-pointer: fine)" ? %(fine)s : false }),
+                  addEventListener: (t, f) => listeners.push([t, f]) };
+global.screen = { width: 1366, height: 768 };
+global.location = { origin: "http://h", pathname: "/" };
+global.document = { head: { appendChild: n => styles.push(n.textContent) }, createElement: () => ({}) };
+%(guard)s
+let stopped = false;
+const ev = { data: { type: "touchinput:trackpad" }, stopImmediatePropagation: () => { stopped = true; } };
+listeners.filter(l => l[0] === "message").forEach(l => l[1](ev));
+console.log(JSON.stringify({ stopped, saved: store.get("http___h__trackpadMode") || null, styles }));
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TrackpadGuardTest(unittest.TestCase):
+    def run_guard(self, fine):
+        js = GUARD_HARNESS % {"fine": "true" if fine else "false", "guard": layer.SCREEN_GUARD}
+        r = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout.strip().splitlines()[-1])     # the guard logs a line before it
+
+    def test_a_device_with_a_pointer_can_never_turn_it_on(self):
+        r = self.run_guard(True)
+        self.assertTrue(r["stopped"])
+        self.assertIsNone(r["saved"])
+        self.assertIn(".trackpad-mode-button { display: none !important; }", r["styles"][0])
+        self.assertIn("(any-pointer: fine)", r["styles"][0])
+
+    def test_touch_only_devices_keep_it(self):
+        r = self.run_guard(False)
+        self.assertFalse(r["stopped"])
+        self.assertEqual(r["saved"], "true")

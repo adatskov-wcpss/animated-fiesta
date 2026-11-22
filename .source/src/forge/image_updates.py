@@ -15,6 +15,8 @@ ports, environment, /config volume, alpha features, tunnel; files survive):
   * running ones only once nobody has watched them for
     FORGE_IMAGE_UPDATE_IDLE seconds (default 30 min), so nobody is cut off;
   * never while a job (launch, repair) holds the desktop's lock.
+A desktop held on its Selkies version (lifecycle hold_updates) keeps its
+base image but still gets a new forge layer on it, so forge fixes reach it.
 Pulled desktop images only: a built recipe updates when it is rebuilt, and
 Kasm desktops are not Selkies. Turn it off in the web UI or with
 FORGE_IMAGE_AUTO_UPDATE=0.
@@ -71,16 +73,27 @@ def wanted_image(entry):
 
 
 def behind(instances=None):
-    """[(instance, entry, wanted tag)] for every desktop not on the newest image + layer."""
+    """[(instance, entry, wanted tag, base)] for every desktop not on the image it should run.
+
+    Normally that is the newest base plus this forge's layer (base None). A desktop held on its Selkies
+    version keeps its base (the image its layer says it was built on) and only gets the newest forge layer
+    on it; a held desktop whose layer predates that label is left as it is.
+    """
     from .registry import docker_instances
     out = []
     for inst in (docker_instances() if instances is None else instances):
         entry = _updatable(inst)
-        if not entry or inst.get("hold_updates"):
+        if not entry:
             continue
-        want = wanted_image(entry)
+        if inst.get("hold_updates"):
+            bid = inst.get("base_id")
+            if not bid or not image_present(bid):
+                continue
+            want, base = "%s:%s" % (layer_repo(entry), layer.digest(bid, None)), bid
+        else:
+            want, base = wanted_image(entry), None
         if want and inst.get("image") != want:
-            out.append((inst, entry, want))
+            out.append((inst, entry, want, base))
     return out
 
 
@@ -122,7 +135,7 @@ def apply(now=None, instances=None, idle_s=IDLE_S):
     from .lifecycle import reconfigure
     from .watchdog import session_health
     done, waiting, failed, moved_to = [], [], [], {}
-    for inst, entry, want in behind(instances):
+    for inst, entry, want, base in behind(instances):
         name = inst["name"]
         if inst.get("running"):
             h = session_health(name) or {}
@@ -130,7 +143,10 @@ def apply(now=None, instances=None, idle_s=IDLE_S):
                 waiting.append(name)
                 continue
         try:
-            reconfigure(name, refresh=True)
+            if base:
+                reconfigure(name, base=base)       # held: newest forge layer on the Selkies it has
+            else:
+                reconfigure(name, refresh=True)
             events.record(name, "image-refreshed", "moved to %s" % want)
             done.append(name)
             moved_to[layer_repo(entry)] = want
@@ -193,7 +209,7 @@ def check_now(job=None):
 def report():
     st = jload(STATE_JSON, {})
     try:
-        pending = [i["name"] for i, _e, _w in behind()]
+        pending = [b[0]["name"] for b in behind()]
     except Exception:
         pending = []
     return {"auto": enabled(), "every_s": EVERY, "idle_s": IDLE_S,

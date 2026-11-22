@@ -14,7 +14,7 @@ import re
 
 from . import catalog, events, network
 from .health import LaunchProblem, wait_healthy, wait_http, wait_session
-from .host import host_info, image_present
+from .host import host_info, image_id, image_present
 from .images import ensure_layer
 from .paths import CPREFIX, KASM_HTTPS, LABEL, SELKIES_HTTP, SELKIES_HTTPS
 from .recipes import build_image_tag
@@ -242,9 +242,11 @@ def _reconfigure(name, memory_mb=None, cpus=None, shm_mb=None, disk_mb=None,
     if base:
         if entry.get("profile") == "kasm":
             raise RuntimeError("Kasm desktops have no forge layer to put on another image")
-        if not image_present(base):
+        bid = image_id(base) if image_present(base) else ""
+        if not bid:
             raise RuntimeError("no image %s on this machine" % base)
-        image = ensure_layer(entry, base)
+        # by id: ensure_layer pins it under its own held-… tag, which the layer tidy-up never removes
+        image = ensure_layer(entry, bid)
     elif want_hold:
         pass        # held: stays on the image it runs, forge layer included
     elif repair or entry.get("profile") != "kasm":

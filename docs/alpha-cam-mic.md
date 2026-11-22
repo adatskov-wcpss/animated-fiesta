@@ -34,10 +34,17 @@ The forge keeps every desktop on the **newest Selkies image of its kind**, with 
 
 **Controls.** *This machine → Desktop updates*: the switch, the last check, what is waiting, and **Check now**. A desktop with an update waiting shows **Update: Ready**, and its *⋯* menu has **Update now** (it restarts the desktop). In the terminal: `selkies-cli image-updates [--check] [--auto on|off]`, and `selkies-cli do NAME refresh`.
 
-**Holding a desktop on its version.** If a newer Selkies misbehaves for a desktop, turn on **Hold this Selkies version** in its **Edit** dialog (a **Selkies: Held** badge shows), or `selkies-cli retune NAME --hold-updates on`. The updates pass it by until you turn it off. To go back to an older image still on the machine: `retune NAME --base IMAGE` (a tag or id; the forge layer goes on top, Cam & Mic included, and the desktop is held there).
+**Holding a desktop on its version.** If a newer Selkies misbehaves for a desktop, turn on **Hold this Selkies version** in its **Edit** dialog (a **Selkies: Held** badge shows), or `selkies-cli retune NAME --hold-updates on`. The updates keep its Selkies but still put each new forge layer on it, so forge fixes reach it too. To go back to an older image still on the machine: `retune NAME --base IMAGE` (a tag or id; the forge layer goes on top, Cam & Mic included, and the desktop is held there).
 
 | Variable | Default | |
 |---|---|---|
 | `FORGE_IMAGE_AUTO_UPDATE` | `1` | `0` turns it off whatever the web UI says |
 | `FORGE_IMAGE_UPDATE_EVERY` | `21600` | seconds between pulls |
 | `FORGE_IMAGE_UPDATE_IDLE` | `1800` | seconds a running desktop must go unwatched before it moves |
+
+## Trackpad mode can't strand a pointer
+
+Selkies shows a **Trackpad Mode** button on any device with a touchscreen, laptops and Chromebooks included. It is meant for touch-only screens: it hides the desktop's cursor and turns touches into a touchpad. On a device with a mouse or touchpad it makes the pointer feel far too fast, then invisible and dead, and Selkies remembers it for that page for good.
+
+The forge's screen guard (in every desktop's page, before Selkies loads) stops that on any device with a mouse or touchpad (`(any-pointer: fine)`): a saved trackpad mode is cleared on every load, the button is hidden, and the message that turns it on never reaches Selkies. Phones and tablets with only touch keep it.
+
