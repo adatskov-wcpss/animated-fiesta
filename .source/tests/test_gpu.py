@@ -282,6 +282,11 @@ class VerifyJudgeTest(unittest.TestCase):
                       {"node": "/dev/dri/renderD128", "vendor": "intel"})
         self.assertEqual(r["encoders"], {"h264": "vaapi"})
 
+    def test_probe_finds_the_bundled_xvfb(self):
+        # Selkies 2.3+ images keep Xvfb off the PATH; the probe must still try GPU drawing with it
+        self.assertIn("/opt/selkies/libexec/selkies/Xvfb", gpu.PROBE_SCRIPT)
+        self.assertIn('"$XVFB" "$D" -glamor', gpu.PROBE_SCRIPT)
+
 
 class FallbackTest(unittest.TestCase):
     GP = {"mode": "auto", "label": "auto:i915:render:enc-vaapi", "render": True, "encode": "vaapi"}

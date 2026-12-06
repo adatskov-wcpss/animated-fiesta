@@ -24,7 +24,7 @@ this file changes, without touching the big package layers underneath.
 import base64
 import hashlib
 
-LAYER_VERSION = "8"
+LAYER_VERSION = "9"
 
 AGENT = r"""#!/bin/bash
 # Selkies Forge agent: keeps windows on the visible screen, reports health.
@@ -1492,10 +1492,19 @@ def dockerfile(base_image, label, entry_id, digest, startwm=False, base_id=None)
         " cp -f /usr/local/share/forge/forge-av.js \"$(dirname \"$f\")/forge-av.js\";"
         " grep -q forge-av.js \"$f\" || sed -i 's|<script src=\"forge-screen.js\"></script>|&<script src=\"forge-av.js\"></script>|' \"$f\" || true;"
         " done"
-        " && mkdir -p /etc/s6-overlay/s6-rc.d/user/contents.d /etc/s6-overlay/s6-rc.d/svc-de/dependencies.d"
+        " && mkdir -p /etc/s6-overlay/s6-rc.d/user/contents.d"
         " && touch /etc/s6-overlay/s6-rc.d/user/contents.d/init-forge"
         " /etc/s6-overlay/s6-rc.d/user/contents.d/svc-forge-agent"
-        " /etc/s6-overlay/s6-rc.d/svc-de/dependencies.d/init-forge"
+        # The seed runs before the desktop starts. Older LinuxServer images start it as svc-de (after svc-xorg);
+        # since Dec 2026 one svc-selkies ("selkies session") starts X, the desktop and the web server. Only ever
+        # point at a service the image really has: an s6 folder without a type file stops the whole container.
+        " && S=/etc/s6-overlay/s6-rc.d"
+        " && if [ -f $S/svc-de/type ]; then mkdir -p $S/svc-de/dependencies.d && touch $S/svc-de/dependencies.d/init-forge;"
+        " elif [ -f $S/svc-selkies/type ]; then mkdir -p $S/svc-selkies/dependencies.d"
+        " && touch $S/svc-selkies/dependencies.d/init-forge; fi"
+        # the agent waits for the X screen itself; it only needs to start after whatever brings X up
+        " && if [ ! -f $S/svc-xorg/type ]; then rm -f $S/svc-forge-agent/dependencies.d/svc-xorg;"
+        " if [ -f $S/svc-selkies/type ]; then touch $S/svc-forge-agent/dependencies.d/svc-selkies; fi; fi"
         " && if [ -f /etc/s6-overlay/s6-rc.d/svc-xsettingsd/run ]; then"
         " cp -f /usr/local/share/forge/xsettingsd-run /etc/s6-overlay/s6-rc.d/svc-xsettingsd/run"
         " && chmod 755 /etc/s6-overlay/s6-rc.d/svc-xsettingsd/run; fi"

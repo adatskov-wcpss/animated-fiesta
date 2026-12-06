@@ -36,7 +36,7 @@
 
 set -uo pipefail
 
-FORGE_VERSION="2.1.3"
+FORGE_VERSION="2.1.4"
 FORGE_HOME="${FORGE_HOME:-$HOME/.selkies-forge}"
 FORGE_APP="$FORGE_HOME/app"
 FORGE_STATE="$FORGE_HOME/state"

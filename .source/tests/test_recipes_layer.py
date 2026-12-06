@@ -64,6 +64,11 @@ class LayerTest(unittest.TestCase):
         self.assertIn("contents.d/init-forge", df)
         self.assertIn("contents.d/svc-forge-agent", df)
         self.assertIn("svc-de/dependencies.d/init-forge", df)
+        # newer LinuxServer images have no svc-de/svc-xorg: never make a half service, fall back to svc-selkies
+        self.assertIn("if [ -f $S/svc-de/type ]", df)
+        self.assertIn("svc-selkies/dependencies.d/init-forge", df)
+        self.assertIn("rm -f $S/svc-forge-agent/dependencies.d/svc-xorg", df)
+        self.assertNotIn("mkdir -p /etc/s6-overlay/s6-rc.d/user/contents.d /etc/s6-overlay/s6-rc.d/svc-de", df)
         self.assertIn("/defaults/startwm.sh", df)
         self.assertIn('io.selkiesforge.layer="abc"', df)
 

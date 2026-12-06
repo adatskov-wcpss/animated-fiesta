@@ -347,11 +347,15 @@ if command -v nvidia-smi >/dev/null 2>&1; then
   nvidia-smi -L >/tmp/nv.txt 2>&1 && say nvsmi "$(head -1 /tmp/nv.txt | cut -c1-80)" || say nvsmi fail
 fi
 mkdir -p /tmp/gp
-if command -v Xvfb >/dev/null 2>&1; then
-  if Xvfb -help 2>&1 | grep -q -- '-glamor'; then
+# Selkies 2.3+ images (LinuxServer, Dec 2026) bundle their own Xvfb off the PATH; "selkies session" starts it
+# with glamor on whatever render node the container has.
+XVFB=$(command -v Xvfb 2>/dev/null)
+[ -z "$XVFB" ] && [ -x /opt/selkies/libexec/selkies/Xvfb ] && XVFB=/opt/selkies/libexec/selkies/Xvfb
+if [ -n "$XVFB" ]; then
+  if "$XVFB" -help 2>&1 | grep -q -- '-glamor'; then
     say glamor_flag yes
     D=":$(( 87 + $$ % 7 ))"
-    Xvfb "$D" -glamor -dri "$N" -nolisten tcp +extension GLX >/tmp/gp/x.log 2>&1 &
+    "$XVFB" "$D" -glamor -dri "$N" -nolisten tcp +extension GLX >/tmp/gp/x.log 2>&1 &
     P=$!
     i=0; up=no
     while [ $i -lt 24 ]; do

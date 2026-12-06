@@ -36,7 +36,7 @@
 
 set -uo pipefail
 
-FORGE_VERSION="2.1.3"
+FORGE_VERSION="2.1.4"
 FORGE_HOME="${FORGE_HOME:-$HOME/.selkies-forge}"
 FORGE_APP="$FORGE_HOME/app"
 FORGE_STATE="$FORGE_HOME/state"
@@ -535,7 +535,7 @@ FORGE_SHA_FORGE_CATALOG_PY="bce6dd57a84a38ce62d56271072503f23fd6d54753441153adb2
 FORGE_SHA_FORGE_CLI_PY="d717a021be06e21cd5e923e0b9c66d6a4cda89bdba710887234ffc48000ab0bb"
 FORGE_SHA_FORGE_DOCTOR_PY="332006e52cd215696281fbea03eeca553dcdb59fae06f761d878fcd972cead9c"
 FORGE_SHA_FORGE_EVENTS_PY="3580b5654e071cb6e59f44c90dcfec9f5ea5d53358190e12722bf6017c497712"
-FORGE_SHA_FORGE_GPU_PY="18d779546907e20d334ca27f331d926c33b480b16c560d4ba265b55e0aca4cb3"
+FORGE_SHA_FORGE_GPU_PY="884f4aa0b015b632f05218fbef558dc2c8d9bf292194619a8ac1fb7d17846796"
 FORGE_SHA_FORGE_HEALTH_PY="ee292cbf761b40ae09b5a7689ff4b5dd6699d5ba6147a7d0dabdbda0ca94788f"
 FORGE_SHA_FORGE_HOST_PY="3cc811b6ed8e8bf76402250d320dd8e0f91315b8ba8f1a1aaeb75184c1382116"
 FORGE_SHA_FORGE_IMAGE_UPDATES_PY="1d1436e2040533dd152fc354cfbb5c567b795ce4f633bac6485d56f30f0a1cea"
@@ -543,11 +543,11 @@ FORGE_SHA_FORGE_IMAGES_PY="368eab1ea49ac7e3959bb9ce6eba4c0e17db9ff15ab1a0a0184ef
 FORGE_SHA_FORGE_INFO_PY="2c7e4c6fb531f111288902458f75491629b546de65301c9613dda0fd5eb3564f"
 FORGE_SHA_FORGE_JOBS_PY="a78f564dadd53f11560bea39907245a2332f9c35402bc1ebe92dd364a1214c86"
 FORGE_SHA_FORGE_LAUNCH_PY="c6eabb9c8db7236c12c2ff05fff228430441c92d7bc23d617af83b0031e53c5a"
-FORGE_SHA_FORGE_LAYER_PY="3d2e4c480bcdf2cfafac33df53edf4e4afdc1dd15d45b0b76d62429b888cd549"
+FORGE_SHA_FORGE_LAYER_PY="4c4e6186524e34a564cdf0ad051d78448d223b44baa7f693e532bda6d0b38433"
 FORGE_SHA_FORGE_LEDGER_PY="56dc82d992d89020ddc2e8a2e0df43b8fc9db160c058f6d180188e745ae45fa6"
 FORGE_SHA_FORGE_LIFECYCLE_PY="a34f9909c09aee268522f3c873a64766d6818fff004aa427a2e7bac606097b33"
 FORGE_SHA_FORGE_NETWORK_PY="6a6ec4483eef8b52ddb634f0f22530f178551704a5b3fe06b85c970be3491a8f"
-FORGE_SHA_FORGE_PATHS_PY="cc0ea4b128b556dedd046ed39fac2540a8c03823bc9f1015a70f0a3742924014"
+FORGE_SHA_FORGE_PATHS_PY="89f6307066f4af3151b72d8ddb7fcf7a5bd4acaa41f791f6901056f52d3f267c"
 FORGE_SHA_FORGE_PORTS_PY="b6643ed366d355e7ec4825102296af97de25cfd62bb1532598067703b06a870c"
 FORGE_SHA_FORGE_RECIPES_PY="a39d52d1a2ab541784102aa9ad1c505c3dfce2842b9dd94d999710ca1ce4e40a"
 FORGE_SHA_FORGE_REGISTRY_PY="ab32310be03508818b9d1cc20af33db54bc6d009f8532631e0cd31e50c44215f"
@@ -573,8 +573,8 @@ FORGE_SHA_WEB_LOGOS_JS="cda14786865a4c35fc30c8a3fe90d1ac945966219c9003fc081414ea
 FORGE_SHA_WEB_TERM_JS="4562ca565db85e10c43c0ca7c7cf33f3726acb2f5b2b1e92f29d6137f7c99e41"
 FORGE_SHA_DATA_INFO_JSON="e49d544627545e1bd1acedddbd5cc3c4932772499efce9da438bb28af9ff9055"
 FORGE_SHA_DATA_SHOTS_JSON="a35b5ab6f311598ba0bf3c350310f60d6cae734af51bf7bc0a2223aee5cfe880"
-FORGE_SHA_SELKIES_CLI="25ef12b622a342e99d30a0f5de8e417e6595d188ab800f18f2a8600410bfd22b"
-FORGE_PAYLOAD_SHA="3c19b98e7d676f58a5b4e768c32808f9aa270c7c72acbd39106a9687cd6d37d4"
+FORGE_SHA_SELKIES_CLI="953ca979c1d2f48ccfe533232263a2db60eec2d097b04e1a3fba62f615808d25"
+FORGE_PAYLOAD_SHA="2d1b11d51cd35da9779b5ab680c7ec40563b1645c688ff6f47c3f6d5b7373afb"
 FORGE_PAYLOAD_FILES="engine.py forge/__init__.py forge/addons.py forge/backups.py forge/burrow.py forge/catalog.py forge/cli.py forge/doctor.py forge/events.py forge/gpu.py forge/health.py forge/host.py forge/image_updates.py forge/images.py forge/info.py forge/jobs.py forge/launch.py forge/layer.py forge/ledger.py forge/lifecycle.py forge/network.py forge/paths.py forge/ports.py forge/recipes.py forge/registry.py forge/runner.py forge/scheduler.py forge/server.py forge/smart.py forge/space.py forge/stats.py forge/store.py forge/terminal.py forge/tunnels.py forge/updates.py forge/util.py forge/watchdog.py forge/webui.py web/addons.js web/app.css web/app.js web/brands.js web/index.html web/logos.js web/term.js data/info.json data/shots.json selkies-cli"
 
 # Writes the engine and UI into $FORGE_APP, but only when they changed.
@@ -4574,11 +4574,15 @@ if command -v nvidia-smi >/dev/null 2>&1; then
   nvidia-smi -L >/tmp/nv.txt 2>&1 && say nvsmi "$(head -1 /tmp/nv.txt | cut -c1-80)" || say nvsmi fail
 fi
 mkdir -p /tmp/gp
-if command -v Xvfb >/dev/null 2>&1; then
-  if Xvfb -help 2>&1 | grep -q -- '-glamor'; then
+# Selkies 2.3+ images (LinuxServer, Dec 2026) bundle their own Xvfb off the PATH; "selkies session" starts it
+# with glamor on whatever render node the container has.
+XVFB=$(command -v Xvfb 2>/dev/null)
+[ -z "$XVFB" ] && [ -x /opt/selkies/libexec/selkies/Xvfb ] && XVFB=/opt/selkies/libexec/selkies/Xvfb
+if [ -n "$XVFB" ]; then
+  if "$XVFB" -help 2>&1 | grep -q -- '-glamor'; then
     say glamor_flag yes
     D=":$(( 87 + $$ % 7 ))"
-    Xvfb "$D" -glamor -dri "$N" -nolisten tcp +extension GLX >/tmp/gp/x.log 2>&1 &
+    "$XVFB" "$D" -glamor -dri "$N" -nolisten tcp +extension GLX >/tmp/gp/x.log 2>&1 &
     P=$!
     i=0; up=no
     while [ $i -lt 24 ]; do
@@ -7046,7 +7050,7 @@ this file changes, without touching the big package layers underneath.
 import base64
 import hashlib
 
-LAYER_VERSION = "8"
+LAYER_VERSION = "9"
 
 AGENT = r"""#!/bin/bash
 # Selkies Forge agent: keeps windows on the visible screen, reports health.
@@ -8514,10 +8518,19 @@ def dockerfile(base_image, label, entry_id, digest, startwm=False, base_id=None)
         " cp -f /usr/local/share/forge/forge-av.js \"$(dirname \"$f\")/forge-av.js\";"
         " grep -q forge-av.js \"$f\" || sed -i 's|<script src=\"forge-screen.js\"></script>|&<script src=\"forge-av.js\"></script>|' \"$f\" || true;"
         " done"
-        " && mkdir -p /etc/s6-overlay/s6-rc.d/user/contents.d /etc/s6-overlay/s6-rc.d/svc-de/dependencies.d"
+        " && mkdir -p /etc/s6-overlay/s6-rc.d/user/contents.d"
         " && touch /etc/s6-overlay/s6-rc.d/user/contents.d/init-forge"
         " /etc/s6-overlay/s6-rc.d/user/contents.d/svc-forge-agent"
-        " /etc/s6-overlay/s6-rc.d/svc-de/dependencies.d/init-forge"
+        # The seed runs before the desktop starts. Older LinuxServer images start it as svc-de (after svc-xorg);
+        # since Dec 2026 one svc-selkies ("selkies session") starts X, the desktop and the web server. Only ever
+        # point at a service the image really has: an s6 folder without a type file stops the whole container.
+        " && S=/etc/s6-overlay/s6-rc.d"
+        " && if [ -f $S/svc-de/type ]; then mkdir -p $S/svc-de/dependencies.d && touch $S/svc-de/dependencies.d/init-forge;"
+        " elif [ -f $S/svc-selkies/type ]; then mkdir -p $S/svc-selkies/dependencies.d"
+        " && touch $S/svc-selkies/dependencies.d/init-forge; fi"
+        # the agent waits for the X screen itself; it only needs to start after whatever brings X up
+        " && if [ ! -f $S/svc-xorg/type ]; then rm -f $S/svc-forge-agent/dependencies.d/svc-xorg;"
+        " if [ -f $S/svc-selkies/type ]; then touch $S/svc-forge-agent/dependencies.d/svc-selkies; fi; fi"
         " && if [ -f /etc/s6-overlay/s6-rc.d/svc-xsettingsd/run ]; then"
         " cp -f /usr/local/share/forge/xsettingsd-run /etc/s6-overlay/s6-rc.d/svc-xsettingsd/run"
         " && chmod 755 /etc/s6-overlay/s6-rc.d/svc-xsettingsd/run; fi"
@@ -9095,7 +9108,7 @@ Layout of an install (FORGE_HOME, default ~/.selkies-forge):
 import os
 import re
 
-VERSION = "2.1.3"
+VERSION = "2.1.4"
 
 # app/forge/paths.py -> app/
 APPDIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19922,7 +19935,7 @@ FORGE_AS_CLI=1
 
 set -uo pipefail
 
-FORGE_VERSION="2.1.3"
+FORGE_VERSION="2.1.4"
 FORGE_HOME="${FORGE_HOME:-$HOME/.selkies-forge}"
 FORGE_APP="$FORGE_HOME/app"
 FORGE_STATE="$FORGE_HOME/state"
